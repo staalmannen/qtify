@@ -41,7 +41,7 @@ This roadmap outlines a phased strategy for populating the `qtify` repository us
 
 * **Transmission GTK (GTK 3 & GTK 4):** Clean, idiomatic C codebase. Ideal for testing `GtkHeaderBar`, `GtkStack`, `GtkApplicationWindow`, and `GMenu` integration with Qt's native menu bars.
 * **Mousepad (GTK 3):** Tests `GtkSourceView` (a complex third-party `GtkTextView` subclass) and modern dialog conventions.
-* **Audacious — GTK UI (GTK 2/3):** Since Audacious also ships a native Qt 6 interface, compiling its GTK interface via `gtk-made-qt` provides an exact side-by-side visual and functional benchmark.
+* **Audacious — GTK UI (GTK 2/3):** Since Audacious also ships a native Qt 6 interface, compiling its GTK interface via `gtk-made-qt` provides an exact side-by-side visual and functional benchmark. *Done (4.6.1): a comparison only, not packaged (distributions already ship the Qt interface). Screenshots and numbers in gtk-made-qt's README.*
 
 ---
 
