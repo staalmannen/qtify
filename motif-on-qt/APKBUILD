@@ -1,9 +1,9 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=motif-on-qt
-pkgver=0.1_git202612230946
+pkgver=0.1_git202612230955
 pkgrel=0
-_commit=ca65191a735cb1176bd9cecc3382b9cf8b858072
+_commit=0eb7dd2eab6d7a5fb00c5d2d0d76b47e1c9478f0
 pkgdesc="The Motif, Athena, Xt and Xlib C APIs on Qt 6: build Motif and Xaw programs without X11"
 url="https://github.com/staalmannen/motif-on-qt"
 arch="all"
@@ -39,5 +39,5 @@ dev() {
 }
 
 sha512sums="
-1e3f8f66b953dd74f665311df35e1bc9d07606a53434d158fac2375ee4258c8b52daf1f005e59b53947aca9fefb3ead70d025938082c86f2303463c8a0425939  motif-on-qt-ca65191a735cb1176bd9cecc3382b9cf8b858072.tar.gz
+60254bde232aa47fda65c67aa1d831306a9fadc33c74d9aac7378a185c5d50097c4ce56180308f15c7fa4dfa828c197493932dda76fa6544ad9f740ff62dd212  motif-on-qt-0eb7dd2eab6d7a5fb00c5d2d0d76b47e1c9478f0.tar.gz
 "

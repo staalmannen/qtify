@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit ca65191a735cb1176bd9cecc3382b9cf8b858072
+%global commit 0eb7dd2eab6d7a5fb00c5d2d0d76b47e1c9478f0
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612230946
+%global snapdate 202612230955
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -68,10 +68,10 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %{_mandir}/man1/fdesign-motif-on-qt.1*
 
 %changelog
-* Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612230946.ca65191-1
-- Snapshot of motif-on-qt at ca65191 (the genuine XForms 1.2.4 library and fdesign)
+* Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612230955.0eb7dd2-1
+- Snapshot of motif-on-qt at 0eb7dd2 (the genuine XForms 1.2.4 library and fdesign)
 
-* Wed Nov 25 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612230946.5704888-1
+* Wed Nov 25 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612230955.5704888-1
 - Snapshot of motif-on-qt at 5704888 (Grace: bitmap clip masks, realized dialogs, Manager GCs, Xt converters)
 
 * Wed Nov 18 2026 staalmannen <staal1978@gmail.com> - 0.1+git202611180246.24c2cc2-1
