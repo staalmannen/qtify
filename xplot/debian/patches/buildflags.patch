@@ -1,0 +1,26 @@
+Author: Andreas Tille <tille@debian.org>
+Bug-Debian: https://bugs.debian.org/1124920
+Last-Update: 2026-06-16
+Description: build using the default build flags
+
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -67,7 +67,8 @@ CFLAGS = -O2 $(CDEBUG) -Wall \
+     -DVER=\"$(VER)\" \
+     -DHELPFILE=\"$(HELPFILE)\" \
+     $(FORM_INCLUDE) $(FLI_INCLUDE) \
+-    $(DAEMONIZE)
++    $(DAEMONIZE) \
++    $(CPPFLAGS)
+ 
+ # entry point
+ foobar:
+@@ -86,7 +87,7 @@ foobar:
+ # executable
+ xplot: $(OBJ) ../libfli/lib/libfli.a
+ 	$(CC) -o xplot $(OBJ) $(FORM_LIB) $(FLI_LIB) \
+-	    -lforms -lfli -lX11 -lm $(LDEBUG)
++	    -lforms -lfli -lX11 -lm $(LDEBUG) $(LDFLAGS)
+ 
+ debug:
+ 	make CDEBUG=-g LDEBUG=-static DAEMONIZE='' xplot

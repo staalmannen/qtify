@@ -1,0 +1,30 @@
+From: Boyuan Yang <byang@debian.org>
+Date: Tue, 17 Dec 2024 11:47:30 -0500
+Subject: src/Makefile: Also receive buildflags from environment variable
+
+Forwarded: not-needed
+---
+ src/Makefile | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/src/Makefile b/src/Makefile
+index 1e55677..3099e52 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -47,10 +47,14 @@ CMDLINEFLAG = -DMAXCMDLINE=1024
+ # If the linkage fails, try adding the -lXpm to the below STDLFLAGS and
+ # DEBUGLFLAGS definitions. 
+ 
++# Debian-specific: receive flags from environment variables
++CFLAGS ?= -Wall
++LDFLAGS ?= -lm
++
+ # Standard compilation flags. You probably won't have to change these, if
+ # you are using gcc.
+-STDCFLAGS = -c -O2 -Wall $(CMDLINEFLAG) $(RGB_FILEFLAG) $(XFINCDIR)
+-STDLFLAGS = -s -L/usr/X11R6/lib
++STDCFLAGS = -c -O2 -Wall $(CFLAGS) $(CMDLINEFLAG) $(RGB_FILEFLAG) $(XFINCDIR)
++STDLFLAGS = -s -L/usr/X11R6/lib $(LDFLAGS)
+ 
+ # Compilation flags for `make debug'. Again, OK for gcc. Probably only relevant
+ # for me, the developer. The DEBUGLFLAGS may need -static, depends on your

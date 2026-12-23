@@ -1,0 +1,5 @@
+xwatch-qtify (2.11-1) unstable; urgency=medium
+
+  * xwatch 2.11 built against the XForms library of Motif on Qt, with Debian's patches (2.11-17).
+
+ -- staalmannen <staal1978@gmail.com>  Wed, 23 Dec 2026 12:00:00 +0000

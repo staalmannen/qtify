@@ -1,0 +1,23 @@
+Source: xcolmix-qtify
+Section: utils
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               motif-on-qt-dev
+Standards-Version: 4.6.2
+Homepage: https://packages.debian.org/sid/xcolmix
+Rules-Requires-Root: no
+
+Package: xcolmix-qtify
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Provides: xcolmix
+Conflicts: xcolmix
+Replaces: xcolmix
+Description: xcolmix, an RGB colour mixer, an XForms program built on Qt
+ xcolmix mixes a colour from red, green and blue sliders and shows its
+ name and hex code; Lookup lists the named colours.
+ .
+ Built from the unmodified source (with Debian's patches) against
+ the XForms library of Motif on Qt: it runs as a Qt application (X11 or
+ Wayland) without libforms or libX11.

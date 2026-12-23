@@ -1,0 +1,46 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+# qtify: https://github.com/staalmannen/qtify
+pkgname=xwatch-qtify
+pkgver=2.11
+pkgrel=0
+pkgdesc="xwatch, a log file watcher, an XForms program built on Qt with Motif on Qt"
+url="https://packages.debian.org/sid/xwatch"
+arch="all"
+license="GPL-2.0-or-later"
+makedepends="motif-on-qt-dev"
+provides="xwatch"
+replaces="xwatch"
+subpackages="$pkgname-doc"
+# Debian's copy of the release (upstream is gone), and Debian's patches
+source="https://deb.debian.org/debian/pool/main/x/xwatch/xwatch_2.11.orig.tar.gz
+	https://deb.debian.org/debian/pool/main/x/xwatch/xwatch_2.11-17.debian.tar.xz
+	"
+builddir="$srcdir/xwatch-2.11"
+
+prepare() {
+	default_prepare
+	for p in $(grep -v '^#' "$srcdir"/debian/patches/series); do
+		patch -p1 -i "$srcdir"/debian/patches/$p
+	done
+}
+
+build() {
+	# Motif on Qt's -lforms, -lX11 and fdesign
+	eval "$(motif-on-qt-env)"
+	cd src && make final CC="${CC:-cc}" STDCFLAGS="-c $CFLAGS $CPPFLAGS -DMAXCMDLINE=1024" STDLFLAGS="$LDFLAGS"
+}
+
+check() {
+	printf "Dec 23 09:00:00 host test: started\n" > test.log && QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=1500 ./src/xwatch -colorstring red:started test.log
+}
+
+package() {
+	install -Dm755 src/xwatch "$pkgdir"/usr/bin/xwatch
+	install -Dm644 doc/xwatch.man "$pkgdir"/usr/share/man/man1/xwatch.1
+	install -Dm644 "$srcdir"/debian/rgb.txt "$pkgdir"/usr/share/xwatch/rgb.txt
+}
+
+sha512sums="
+c0d8f4d048121aa543f6da0b4acd0dd0274d2f75863505933725581a49438b3e85b4bc3ad1d7cbf5a88c8ac2e1389f160efcbc7d0377d7f1c3d15835ffb19b49  xwatch_2.11.orig.tar.gz
+fcc94713eed104176eff757a4a9d84babd8a9ad331ea90ad7340d8e6a73a87e4ff7dd331930101a907c35813eedc8794fc05cd450615bd2f69803accf6979726  xwatch_2.11-17.debian.tar.xz
+"

@@ -1,0 +1,32 @@
+From 3aacc0f9be1ffb794fe30f77fb617193b4ad0819 Mon Sep 17 00:00:00 2001
+From: Aurelien Jarno <aurel32@debian.org>
+Date: Sat, 24 Feb 2018 16:41:42 +0000
+Subject: Use HUGE_VAL rather than HUGE
+
+Starting with glibc 2.27, support for SVID error handling has been
+removed, including the corresponding HUGE constant. This causes this
+package to FTBFS. The attached patch fixes that by using HUGE_VAL
+instead. Note that HUGE_VAL actually corresponds to infinity, but that
+looks the right value to use there.
+
+Bug-Debian: https://bugs.debian.org/891302
+Last-Update: 2018-02-24
+
+Patch-Name: huge.patch
+---
+ kali.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kali.c b/kali.c
+index 2e60bc0..05f3ade 100644
+--- a/kali.c
++++ b/kali.c
+@@ -659,7 +659,7 @@ void AdjustWindowRectangle(RECTANGLE *r) {
+ /* Find closest center of symmetry to new motif point */
+ int closest(POINT *new_pt, POINT *pts, int maxpts) {
+   int i,min_i;
+-  float dist,min=HUGE;
++  float dist,min=HUGE_VAL;
+  
+   for (i=0; i<maxpts; i++)
+     {

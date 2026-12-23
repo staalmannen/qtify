@@ -1,17 +1,18 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=motif-on-qt
-pkgver=0.1_git202611251844
+pkgver=0.1_git202612230946
 pkgrel=0
-_commit=57048882e5b0db1e0f2e7f19a72818d57bfa4192
+_commit=ca65191a735cb1176bd9cecc3382b9cf8b858072
 pkgdesc="The Motif, Athena, Xt and Xlib C APIs on Qt 6: build Motif and Xaw programs without X11"
 url="https://github.com/staalmannen/motif-on-qt"
 arch="all"
 license="LGPL-2.1-or-later AND MIT"
 depends_dev="qt6-qtbase-dev pkgconf"
 makedepends="cmake samurai $depends_dev"
-# only a static library: everything is in -dev
-subpackages="$pkgname-dev"
+# only a static library (and XForms' fdesign, a build tool): everything is in
+# -dev; fdesign's man page in -doc
+subpackages="$pkgname-dev $pkgname-doc"
 source="motif-on-qt-$_commit.tar.gz::https://github.com/staalmannen/motif-on-qt/archive/$_commit.tar.gz"
 builddir="$srcdir/motif-on-qt-$_commit"
 # the regression tests need the examples, which are not built here
@@ -38,5 +39,5 @@ dev() {
 }
 
 sha512sums="
-2e41333a32aba048465c88646dafc8bac78b05007cc94025ed26c9c5e78c729ead524436e7db7ecd827073c244ed029bf1b056f8f4d84f4a976613f767517637  motif-on-qt-57048882e5b0db1e0f2e7f19a72818d57bfa4192.tar.gz
+1e3f8f66b953dd74f665311df35e1bc9d07606a53434d158fac2375ee4258c8b52daf1f005e59b53947aca9fefb3ead70d025938082c86f2303463c8a0425939  motif-on-qt-ca65191a735cb1176bd9cecc3382b9cf8b858072.tar.gz
 "

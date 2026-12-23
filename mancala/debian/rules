@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+%:
+	dh $@
+
+# Motif on Qt's -lforms, -lX11 and fdesign, through motif-on-qt-env
+override_dh_auto_build:
+	eval "$$(motif-on-qt-env)" && rm -f xform.c xform.h && make mancala xmancala CC="$${CC:-cc}" OPTIM="$$CFLAGS $$CPPFLAGS" LDOPT="$$LDFLAGS" XINCDIR= XLIBDIR= XLIBS="-lforms -lX11"
+
+override_dh_auto_test:
+	QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=10000 MOTIFQT_SCRIPT="wait 500; click Rules; wait 300; click Quit" ./xmancala
+
+override_dh_auto_install:
+	install -Dm755 xmancala debian/mancala-qtify/usr/games/xmancala
+	install -Dm755 mancala debian/mancala-qtify/usr/games/mancala
+	install -Dm755 mancala-text debian/mancala-qtify/usr/games/mancala-text
+	install -Dm644 mancala.6 debian/mancala-qtify/usr/share/man/man6/mancala.6
+	ln -s mancala.6 debian/mancala-qtify/usr/share/man/man6/xmancala.6
+	ln -s mancala.6 debian/mancala-qtify/usr/share/man/man6/mancala-text.6
+	install -Dm644 debian/mancala.desktop debian/mancala-qtify/usr/share/applications/mancala.desktop
+
+override_dh_auto_clean:
+	-$(MAKE) -C . clean

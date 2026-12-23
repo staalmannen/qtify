@@ -1,0 +1,47 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+# qtify: https://github.com/staalmannen/qtify
+pkgname=kali-qtify
+pkgver=3.1
+pkgrel=0
+pkgdesc="Kali, draws patterns with crystal symmetries, an XForms program built on Qt with Motif on Qt"
+url="https://packages.debian.org/sid/kali"
+arch="all"
+license="GPL-2.0-or-later AND LicenseRef-Kali"
+makedepends="motif-on-qt-dev"
+provides="kali"
+replaces="kali"
+subpackages="$pkgname-doc"
+# Debian's copy of the release (upstream is gone), and Debian's patches
+source="https://deb.debian.org/debian/pool/main/k/kali/kali_3.1+dfsg.orig.tar.xz
+	https://deb.debian.org/debian/pool/main/k/kali/kali_3.1+dfsg-4.debian.tar.xz
+	"
+builddir="$srcdir/kali-3.1"
+
+prepare() {
+	default_prepare
+	for p in $(grep -v '^#' "$srcdir"/debian/patches/series); do
+		patch -p1 -i "$srcdir"/debian/patches/$p
+	done
+}
+
+build() {
+	# Motif on Qt's -lforms, -lX11 and fdesign
+	eval "$(motif-on-qt-env)"
+	make CC="${CC:-cc}" FORMSINCL= FORMSLIB=-lforms COPTS="$CPPFLAGS $CFLAGS" LDFLAGS="$LDFLAGS"
+}
+
+check() {
+	QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=10000 MOTIFQT_SCRIPT="wait 500; click Quit" ./kali
+}
+
+package() {
+	install -Dm755 kali "$pkgdir"/usr/bin/kali
+	install -Dm755 kaliprint "$pkgdir"/usr/bin/kaliprint
+	install -Dm644 "$srcdir"/debian/kali.1 "$pkgdir"/usr/share/man/man1/kali.1
+	ln -s kali.1 "$pkgdir"/usr/share/man/man1/kaliprint.1
+}
+
+sha512sums="
+830acc24ab290d7054bcce474a8c7f28200600d00da0908bc9602033610180e4c7746cbcf034bad0434a0774e028b0584651d2dab21a4b02c66280519ec7d40e  kali_3.1+dfsg.orig.tar.xz
+240e88698dea98984316e21c2c7ee56106a2272f52f1b8f47da6cdb4f4ffc433a1755943944a1a78904b39ef321f3ed9c7a5e047698071f41f78cea1f9b8f846  kali_3.1+dfsg-4.debian.tar.xz
+"

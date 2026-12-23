@@ -1,0 +1,42 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+pkgname=xcolmix-qtify
+pkgver=1.07
+pkgrel=1
+pkgdesc="xcolmix, an RGB colour mixer, an XForms program built on Qt with Motif on Qt"
+arch=(x86_64 aarch64)
+url="https://packages.debian.org/sid/xcolmix"
+license=('GPL-2.0-or-later')
+depends=(qt6-base)
+makedepends=(motif-on-qt)
+provides=(xcolmix)
+conflicts=(xcolmix)
+# Debian's copy of the release (upstream is gone), and Debian's patches
+source=("https://deb.debian.org/debian/pool/main/x/xcolmix/xcolmix_1.07.orig.tar.gz"
+        "https://deb.debian.org/debian/pool/main/x/xcolmix/xcolmix_1.07-11.debian.tar.xz")
+sha256sums=('1955698b1d9e62d9af8eef8f544e4509025785c49bef914296fa90987780ef17'
+            '47950fc377f9eae2e666327d536e31cf8da29d7cd49c34ae9603b9d3b237237b')
+
+prepare() {
+  cd xcolmix-1.07
+  for p in $(grep -v '^#' "$srcdir/debian/patches/series"); do
+    patch -p1 -i "$srcdir/debian/patches/$p"
+  done
+}
+
+build() {
+  cd xcolmix-1.07
+  # Motif on Qt's -lforms, -lX11 and fdesign
+  eval "$(motif-on-qt-env)"
+  cd src && make final CC="${CC:-cc}" STDCFLAGS="-c $CFLAGS $CPPFLAGS" STDLFLAGS="$LDFLAGS"
+}
+
+check() {
+  cd xcolmix-1.07
+  cd src && QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=10000 MOTIFQT_SCRIPT="wait 500; click Lookup; wait 300; click Dismiss; wait 300; click Quit" ./xcolmix
+}
+
+package() {
+  cd xcolmix-1.07
+  install -Dm755 src/xcolmix "$pkgdir"/usr/bin/xcolmix
+  install -Dm644 src/xcolmix.1 "$pkgdir"/usr/share/man/man1/xcolmix.1
+}

@@ -1,0 +1,23 @@
+Source: xwatch-qtify
+Section: admin
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               motif-on-qt-dev
+Standards-Version: 4.6.2
+Homepage: https://packages.debian.org/sid/xwatch
+Rules-Requires-Root: no
+
+Package: xwatch-qtify
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Provides: xwatch
+Conflicts: xwatch
+Replaces: xwatch
+Description: xwatch, a log file watcher, an XForms program built on Qt
+ xwatch shows the lines added to log files in a window as they come,
+ in colours chosen by what the lines say.
+ .
+ Built from the unmodified source (with Debian's patches) against
+ the XForms library of Motif on Qt: it runs as a Qt application (X11 or
+ Wayland) without libforms or libX11.

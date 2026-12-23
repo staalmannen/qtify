@@ -1,0 +1,47 @@
+Description: Upstream changes to fix compilation.
+  Track XForms header file.
+Author: Peter S Galbraith <psg@debian.org>
+Last-Update: 2010-05-27
+Forwarded: no, since upstream has abandoned this software
+
+--- xplot-1.19.orig/src/xplot.h
++++ xplot-1.19/src/xplot.h
+@@ -30,7 +30,7 @@
+ 
+ #include <errno.h>
+ #include <ctype.h>
+-#include <X11/forms.h>
++#include <forms.h>
+ #include <fli.h> 
+ #include <stdarg.h> 
+ #include <stdio.h>
+--- xplot-1.19.orig/src/plot.c
++++ xplot-1.19/src/plot.c
+@@ -1,6 +1,6 @@
+ /* Form definition file generated with fdesign. */
+ 
+-#include <X11/forms.h>
++#include <forms.h>
+ #include <stdlib.h>
+ #include "plot.h"
+ 
+--- xplot-1.19.orig/libfli/lib/cbuild.def
++++ xplot-1.19/libfli/lib/cbuild.def
+@@ -1,5 +1,5 @@
+ CC=gcc
+-CFLAGS="-c -O2 -I.. -I. -I/usr/X11R6/include/X11"
++CFLAGS="-c -O2 -I.. -I. -I/usr/include/X11"
+ LIBNAME="fli"
+ #INSTALL1="cp -p fli.h /usr/local/include"
+ #INSTALL2="cp -p libfli.a /usr/local/lib"
+--- xplot-1.19.orig/libfli/lib/fli.h
++++ xplot-1.19/libfli/lib/fli.h
+@@ -4,7 +4,7 @@
+ #ifndef _FLI_H_
+ #define _FLI_H_
+ 
+-#include <X11/forms.h> 
++#include <forms.h> 
+ 
+ #ifdef __cplusplus
+ extern "C"

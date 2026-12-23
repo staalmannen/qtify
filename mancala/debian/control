@@ -1,0 +1,23 @@
+Source: mancala-qtify
+Section: games
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               motif-on-qt-dev
+Standards-Version: 4.6.2
+Homepage: https://packages.debian.org/sid/mancala
+Rules-Requires-Root: no
+
+Package: mancala-qtify
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Provides: mancala
+Conflicts: mancala
+Replaces: mancala
+Description: Mancala, the count-and-capture board game, an XForms program built on Qt
+ The ancient count-and-capture board game, played against a minimax
+ opponent: xmancala (XForms) and mancala (text).
+ .
+ Built from the unmodified source against
+ the XForms library of Motif on Qt: it runs as a Qt application (X11 or
+ Wayland) without libforms or libX11.

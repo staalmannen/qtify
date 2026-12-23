@@ -1,0 +1,43 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+# qtify: https://github.com/staalmannen/qtify
+pkgname=mancala-qtify
+pkgver=1.0.3
+pkgrel=0
+pkgdesc="Mancala, the count-and-capture board game, an XForms program built on Qt with Motif on Qt"
+url="https://packages.debian.org/sid/mancala"
+arch="all"
+license="Artistic-1.0"
+makedepends="motif-on-qt-dev"
+provides="mancala"
+replaces="mancala"
+subpackages="$pkgname-doc"
+# Debian's copy of the release (upstream is gone)
+source="https://deb.debian.org/debian/pool/main/m/mancala/mancala_1.0.3.orig.tar.gz
+	mancala.desktop
+	"
+builddir="$srcdir/mancala-1.0.3"
+
+build() {
+	# Motif on Qt's -lforms, -lX11 and fdesign
+	eval "$(motif-on-qt-env)"
+	rm -f xform.c xform.h && make mancala xmancala CC="${CC:-cc}" OPTIM="$CFLAGS $CPPFLAGS" LDOPT="$LDFLAGS" XINCDIR= XLIBDIR= XLIBS="-lforms -lX11"
+}
+
+check() {
+	QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=10000 MOTIFQT_SCRIPT="wait 500; click Rules; wait 300; click Quit" ./xmancala
+}
+
+package() {
+	install -Dm755 xmancala "$pkgdir"/usr/bin/xmancala
+	install -Dm755 mancala "$pkgdir"/usr/bin/mancala
+	install -Dm755 mancala-text "$pkgdir"/usr/bin/mancala-text
+	install -Dm644 mancala.6 "$pkgdir"/usr/share/man/man6/mancala.6
+	ln -s mancala.6 "$pkgdir"/usr/share/man/man6/xmancala.6
+	ln -s mancala.6 "$pkgdir"/usr/share/man/man6/mancala-text.6
+	install -Dm644 "$srcdir"/mancala.desktop "$pkgdir"/usr/share/applications/mancala.desktop
+}
+
+sha512sums="
+31feeb12936f42a804eeff7c29870373a8881a32241010398bd17edc113ec8a4e101174b3d9debcefc44ba844edc31054f03170c78ac424e8f05cca57b0e011d  mancala_1.0.3.orig.tar.gz
+d1f5bb92d2f82e93d1232d39a8abe7c8fda602af2ce0127ee68367d1dfb7a842cc52fd5781598b48c76011ee439865829e6446960877f8453aee04c3b9d4eace  mancala.desktop
+"

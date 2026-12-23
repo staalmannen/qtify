@@ -1,0 +1,168 @@
+From 8864b1898f6547243021086731a31597205c346f Mon Sep 17 00:00:00 2001
+From: Colin Watson <cjwatson@ubuntu.com>
+Date: Mon, 27 Jan 2014 07:47:15 +0000
+Subject: Tidy up prototypes to fix build with clang
+
+Forwarded: no
+Last-Update: 2013-02-07
+
+Patch-Name: fix-prototypes.patch
+---
+ xio.c | 47 +++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 35 insertions(+), 12 deletions(-)
+
+diff --git a/xio.c b/xio.c
+index aad10f3..6af0d49 100644
+--- a/xio.c
++++ b/xio.c
+@@ -78,6 +78,12 @@ struct GXdata {
+ 
+ static struct GXdata *gxd;
+ 
++void bgnline(void);
++void endline(void);
++void bgnpoint(void);
++void endpoint(void);
++void reshapeviewport(void);
++
+ void GXinit(DRAWER *d, Display *dpy, Window w)
+ {
+   Screen *s = DefaultScreenOfDisplay(dpy);
+@@ -104,21 +110,25 @@ void GXinit(DRAWER *d, Display *dpy, Window w)
+   }
+ }
+ 
+-swapbuffers()
++void
++swapbuffers(void)
+ {
+    if(gxd->backpix != None)
+ 	XCopyArea(gxd->dpy, gxd->backpix, gxd->wvis, gxd->gc,
+ 		0, 0, gxd->xsize, gxd->ysize, 0, 0);
+ }
+ 
++void
+ winset(int w)
+ { /* Could do something useful, but for now just assume we have only 1 window */
+ }
+ 
+-winconstraints()
++void
++winconstraints(void)
+ {}
+ 
+-foreground()
++void
++foreground(void)
+ {}
+ 
+ /*
+@@ -161,19 +171,22 @@ winopen(char *title)
+   return gxd->wvis;
+ }
+ 
++void
+ getsize(long *x, long *y)
+ {
+   *x = gxd->xsize;
+   *y = gxd->ysize;
+ }
+ 
++void
+ getorigin(long *x, long *y)
+ {
+   *x = gxd->xbase;
+   *y = gxd->ybase;
+ }
+ 
+-doublebuffer()
++void
++doublebuffer(void)
+ {
+   if(gxd->backpix != None)
+     XFreePixmap(gxd->dpy, gxd->backpix);
+@@ -181,10 +194,12 @@ doublebuffer()
+ 		gxd->xsize, gxd->ysize, gxd->depth);
+ }
+ 
+-gconfig()
++void
++gconfig(void)
+ { }
+ 
+-RGBmode()
++void
++RGBmode(void)
+ { }
+ 
+ void
+@@ -196,7 +211,8 @@ prefposition(int x0, int x1, int y0, int y1)
+   gxd->ysize = y1-y0+1;
+ }
+ 
+-reshapeviewport()
++void
++reshapeviewport(void)
+ {
+   Window rootw;
+   int x0, y0;
+@@ -230,6 +246,7 @@ static struct knowncolor {
+   int abgr;
+ } knowncolors[MAXC];
+ 
++void
+ cpack(int abgr)
+ {
+   XColor c;
+@@ -263,7 +280,8 @@ cpack(int abgr)
+   XSetForeground(gxd->dpy, gxd->gc, knowncolors[i].pixel);
+ }
+ 
+-clear()
++void
++clear(void)
+ {
+   XSetBackground(gxd->dpy, gxd->gc, gxd->cpixel);
+   XFillRectangle(gxd->dpy, gxd->w, gxd->gc, 0, 0, gxd->xsize, gxd->ysize);
+@@ -274,6 +292,7 @@ static XPoint xp[MAXP];
+ static int xpc = 0;
+ static int in_line = 0;
+ 
++void
+ v2f(float p[2])
+ {
+   if(xpc >= MAXP) {
+@@ -290,25 +309,29 @@ v2f(float p[2])
+   xpc++;
+ }
+ 
+-bgnline()
++void
++bgnline(void)
+ {
+   xpc = 0;
+   in_line = 1;
+ }
+ 
+-endline()
++void
++endline(void)
+ {
+   XDrawLines(gxd->dpy, gxd->w, gxd->gc, xp, xpc, CoordModeOrigin);
+   xpc = 0;
+ }
+ 
+-bgnpoint()
++void
++bgnpoint(void)
+ {
+   xpc = 0;
+   in_line = 0;
+ }
+ 
+-endpoint()
++void
++endpoint(void)
+ {
+   XDrawPoints(gxd->dpy, gxd->w, gxd->gc, xp, xpc, CoordModeOrigin);
+   xpc = 0;

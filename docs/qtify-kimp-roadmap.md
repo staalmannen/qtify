@@ -13,7 +13,7 @@ This roadmap outlines a phased strategy for populating the `qtify` repository us
 | **Phase 3** | Modern GTK 3/4 Stepping Stones | **Mousepad**, **Transmission**, **Audacious (GTK)** | GTK 3 / GTK 4 | Stresses `GApplication`, `GMenu`, & subclassing | `GtkSourceView`, CSS styling approximations |
 | **Phase 4** | Legacy GIMP ("KIMP 2.10") | **GIMP 2.10** | GTK 2 + GEGL/Babl | Major milestone: full creative suite on Qt 6 | Heavy `GdkPixbuf`, custom docks, tablet/XInput |
 | **Phase 5** | Modern "KIMP 3.0" | **GIMP 3.0** | GTK 3 + GEGL/Babl | Ultimate showcase: modern GIMP unmodified on Qt 6 | GTK 3 CSS engine, modern `GdkMonitor`/Wayland APIs |
-| **Phase 6** | Other Legacy X Toolkits | **xcolmix**, **mancala**, **xwatch**, **xplot**, **kali** (XForms); XView's own clients | XForms / XView (in `motif-on-qt`) | Lets distributions drop `libforms` (and gives XView programs a home again) | Growing the thin XForms/XView shims; `fdesign`-generated forms; XView's Notifier and attribute lists |
+| **Phase 6** | Other Legacy X Toolkits | **xcolmix**, **mancala**, **xwatch**, **xplot**, **kali** (XForms); XView's own clients | XForms / XView (in `motif-on-qt`) | Lets distributions drop `libforms` (and gives XView programs a home again) | XForms done (the genuine library, with `fdesign`); XView's Notifier and attribute lists |
 
 ---
 
@@ -93,9 +93,17 @@ Every Debian package that builds against XForms today:
 Order: xcolmix → mancala → xwatch → xplot → kali. Sources come from
 deb.debian.org like the other recipes.
 
+*Done: all five are packaged for every distribution here (see their
+READMEs). Rather than growing the thin shim, motif-on-qt now builds the
+genuine XForms 1.2.4 library, unmodified, on its Xlib (the way it runs
+libXaw), so XForms programs get the whole API and look as on X11;
+side-by-side screenshots with real XForms are in motif-on-qt's README.*
+
 **Stretch goal:** `fdesign`, XForms' own form designer (from the toolkit's
 source, Debian's `libforms-bin`): running the toolkit's own designer
-unmodified on Qt is the XForms counterpart of building GIMP.
+unmodified on Qt is the XForms counterpart of building GIMP. *Done: it
+comes with motif-on-qt (`/usr/lib/motif-on-qt/bin/fdesign`); mancala's
+build runs its `-convert`, and the designer itself runs on Qt.*
 
 ### XView targets
 No current distribution package builds against XView, so start from what
@@ -106,11 +114,11 @@ not yet checked): **ftptool**, **workman**, **xvgr** (the XView ancestor
 of Grace, a nice pair with XmGrace) and **calentool**.
 
 ### Hurdles
-* The shims are small today (about 500-600 lines each): every program will
-  grow them, and that growth is the real deliverable.
-* XForms: free objects with their own handlers, `fdesign` output,
-  `fl_add_*` object coverage, the event loop (`fl_do_forms`, idle and
-  timeout callbacks).
+* XView's shim is small today (about 500-600 lines): every program will
+  grow it, and that growth is the real deliverable.
+* XForms needed only Xlib work (windows programs create themselves, an X
+  event queue, the connection fd XForms waits on with `select()`, window
+  manager hints): the library itself is XForms' own.
 * XView: the Notifier instead of Xt's main loop, attribute lists
   (`xv_create`/`xv_set`/`xv_get`), Textsw and Canvas packages, libolgx
   drawing.

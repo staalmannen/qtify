@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mancala
+Comment=A board game involving count and capture
+Exec=xmancala
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=Mancala;Kalah;Oware;

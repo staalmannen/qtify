@@ -18,7 +18,8 @@ Description: Motif, Athena, Xt and Xlib C APIs on Qt 6 - development files
  programs use, on Qt 6: Motif programs compile unmodified and run as Qt
  applications, without X11 or libXm. The Athena widgets (libXaw), Xmu
  and the Xpm API are included, so Athena programs and programs that mix
- Motif with Athena widgets build too.
+ Motif with Athena widgets build too, and so is the XForms 1.2.4 library
+ (-lforms) with its form designer, fdesign.
  .
  This package has the headers, the static library, linker scripts and
  pkg-config files for -lXm -lXt -lX11 -lXaw7 -lXmu -lXpm, and the motif-on-qt-env wrapper:

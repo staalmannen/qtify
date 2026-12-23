@@ -1,0 +1,23 @@
+Source: kali-qtify
+Section: graphics
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               motif-on-qt-dev
+Standards-Version: 4.6.2
+Homepage: https://packages.debian.org/sid/kali
+Rules-Requires-Root: no
+
+Package: kali-qtify
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Provides: kali
+Conflicts: kali
+Replaces: kali
+Description: Kali, draws patterns with crystal symmetries, an XForms program built on Qt
+ Kali draws patterns with the symmetries of the 17 wallpaper groups and
+ the 7 frieze groups, and prints them as PostScript.
+ .
+ Built from the unmodified source (with Debian's patches) against
+ the XForms library of Motif on Qt: it runs as a Qt application (X11 or
+ Wayland) without libforms or libX11.

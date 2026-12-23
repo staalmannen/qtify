@@ -1,0 +1,36 @@
+From 71ebd624d7046919b16b6fc74662472f8f3a5532 Mon Sep 17 00:00:00 2001
+From: John Lapeyre <lapeyre@physics.arizona.edu>
+Date: Mon, 27 Jan 2014 07:47:10 +0000
+Subject: Fix errors and omissions in help output
+
+Forwarded: no
+Last-Update: 2010-05-26
+
+Patch-Name: help.patch
+---
+ help.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/help.h b/help.h
+index 237f30f..a87bfd5 100644
+--- a/help.h
++++ b/help.h
+@@ -14,7 +14,7 @@ char *help[] = {
+ "KALI was first written by Nina Amenta at UC Berkeley and ran under SGI",
+ "machines. Then it was later extended at the Geometry Center at the",
+ "University of Minnesota.  Nina added the capability to move and delete",
+-"line. Tamara Munzner added user interface panels using the public",
++"lines. Tamara Munzner added user interface panels using the public",
+ "domain Forms Library by Mark Overmars of the University of Utrecht",
+ "(available via anonymous ftp at archive.cs.ruu.nl). This older version",
+ "was known as Kali 2.1.",
+@@ -77,7 +77,8 @@ char *help[] = {
+ "Right Mouse (any mode) -- Select line",
+ " ",
+ "backspace/delete -- Delete selected line",
+-"Keys to choose modes: (d)raw (m)ove (x)delete (r)otate (a)ngle (R)atio",
++"Keys to choose modes: (d)raw (m)ove (r)otate (a)ngle (R)atio (z)oom",
++"		      (<)load (>)save",
+ " ",
+ "        DRAWING",
+ " ",

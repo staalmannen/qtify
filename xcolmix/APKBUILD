@@ -1,0 +1,45 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+# qtify: https://github.com/staalmannen/qtify
+pkgname=xcolmix-qtify
+pkgver=1.07
+pkgrel=0
+pkgdesc="xcolmix, an RGB colour mixer, an XForms program built on Qt with Motif on Qt"
+url="https://packages.debian.org/sid/xcolmix"
+arch="all"
+license="GPL-2.0-or-later"
+makedepends="motif-on-qt-dev"
+provides="xcolmix"
+replaces="xcolmix"
+subpackages="$pkgname-doc"
+# Debian's copy of the release (upstream is gone), and Debian's patches
+source="https://deb.debian.org/debian/pool/main/x/xcolmix/xcolmix_1.07.orig.tar.gz
+	https://deb.debian.org/debian/pool/main/x/xcolmix/xcolmix_1.07-11.debian.tar.xz
+	"
+builddir="$srcdir/xcolmix-1.07"
+
+prepare() {
+	default_prepare
+	for p in $(grep -v '^#' "$srcdir"/debian/patches/series); do
+		patch -p1 -i "$srcdir"/debian/patches/$p
+	done
+}
+
+build() {
+	# Motif on Qt's -lforms, -lX11 and fdesign
+	eval "$(motif-on-qt-env)"
+	cd src && make final CC="${CC:-cc}" STDCFLAGS="-c $CFLAGS $CPPFLAGS" STDLFLAGS="$LDFLAGS"
+}
+
+check() {
+	cd src && QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=10000 MOTIFQT_SCRIPT="wait 500; click Lookup; wait 300; click Dismiss; wait 300; click Quit" ./xcolmix
+}
+
+package() {
+	install -Dm755 src/xcolmix "$pkgdir"/usr/bin/xcolmix
+	install -Dm644 src/xcolmix.1 "$pkgdir"/usr/share/man/man1/xcolmix.1
+}
+
+sha512sums="
+63cb11a5de7413cc8f3902a826086b26dcbdcfd06c16b0b054fae9dc020f23988e858f87c6dadc42c3b73b9d94d279c17c9960afe92f81b3fb87b3179a1ebd96  xcolmix_1.07.orig.tar.gz
+6005910b77c2cddbb3705f06dc00e3fc90a6d32c9f228bc1e4e7c234358353485bfe01dc8af1413dfe19d0272f8535fc65d3e8483cf199c59d46b853751fe51b  xcolmix_1.07-11.debian.tar.xz
+"
