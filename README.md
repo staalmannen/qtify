@@ -23,6 +23,11 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | [xournal](xournal) (GTK 2) | 0.4.8.2016 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xournal-qtify.spec` | `debian/` |
 | [transmission](transmission) (GTK 3) | 3.00 | `PKGBUILD` | `APKBUILD` | `chimera/` | `transmission-gtk-qtify.spec` | `debian/` |
 | [mousepad](mousepad) (GTK 3) | 0.5.10 | `PKGBUILD` | `APKBUILD` | `chimera/` | `mousepad-qtify.spec` | `debian/` |
+| [xcolmix](xcolmix) (XForms) | 1.07 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xcolmix-qtify.spec` | `debian/` |
+| [mancala](mancala) (XForms) | 1.0.3 | `PKGBUILD` | `APKBUILD` | `chimera/` | `mancala-qtify.spec` | `debian/` |
+| [xwatch](xwatch) (XForms) | 2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xwatch-qtify.spec` | `debian/` |
+| [xplot](xplot) (XForms) | 1.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xplot-qtify.spec` | `debian/` |
+| [kali](kali) (XForms) | 3.1 | `PKGBUILD` | `APKBUILD` | `chimera/` | `kali-qtify.spec` | `debian/` |
 | [grace](grace) (Motif + Xbae) | 5.1.25 | `PKGBUILD` | none (musl, see its README) | none | `grace-qtify.spec` | `debian/` |
 
 Applications are named `<program>-qtify` and provide / conflict with the
@@ -68,6 +73,17 @@ static library and the `gtk-made-qt-env` / `motif-on-qt-env` build wrappers.
   real GTK 3 (see mousepad/README.md). The Alpine 3.25 build (GCC 15)
   found GtkTextView and GtkTextBuffer class members declared with the
   wrong types in gtk-made-qt; fixed in c894976.
+- **XForms programs** (xcolmix, mancala, xwatch, xplot, kali; built
+  against the genuine XForms 1.2.4 library that motif-on-qt now carries,
+  with XForms' fdesign, which mancala's build runs): built with every
+  recipe here (.deb and RPM on Ubuntu 24.04, abuild in Alpine 3.25,
+  cbuild with cports of 2026-12-22, the PKGBUILDs' functions as makepkg
+  runs them), each check run headless, installed on Ubuntu,
+  Alpine and Chimera and started there; compared with the same programs on
+  real XForms under Xvfb (screenshots in motif-on-qt's README). The musl
+  runs found two motif-on-qt bugs, both fixed: a Qt 6.10 Q_OBJECT check,
+  and windows deleted by Qt's exit-time cleanup after the platform plugin
+  (XForms programs call exit() from a callback).
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23

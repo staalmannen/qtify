@@ -30,7 +30,7 @@ Wayland) without libforms or libX11.
 %setup -q -n mancala-1.0.3
 
 %build
-export CFLAGS="%{optflags}" LDFLAGS="%{build_ldflags}"
+export CFLAGS="%{optflags}" LDFLAGS="%{?build_ldflags}"
 # Motif on Qt's -lforms, -lX11 and fdesign
 eval "$(motif-on-qt-env)"
 rm -f xform.c xform.h && make mancala xmancala CC="${CC:-cc}" OPTIM="$CFLAGS $CPPFLAGS" LDOPT="$LDFLAGS" XINCDIR= XLIBDIR= XLIBS="-lforms -lX11"

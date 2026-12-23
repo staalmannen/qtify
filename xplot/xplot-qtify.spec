@@ -31,7 +31,7 @@ Wayland) without libforms or libX11.
 for p in $(grep -v '^#' debian/patches/series); do patch -p1 -i debian/patches/$p; done
 
 %build
-export CFLAGS="%{optflags}" LDFLAGS="%{build_ldflags}"
+export CFLAGS="%{optflags}" LDFLAGS="%{?build_ldflags}"
 # Motif on Qt's -lforms, -lX11 and fdesign
 eval "$(motif-on-qt-env)"
 printf "CC='%s'\nCFLAGS='%s'\nLIBNAME=fli\nINSTALL1=\nINSTALL2=\n" "${CC:-cc}" "-c -I.. -I. $CPPFLAGS $CFLAGS" > libfli/lib/cbuild.def && make -C src xplot CC="${CC:-cc}" PREFIX=/usr

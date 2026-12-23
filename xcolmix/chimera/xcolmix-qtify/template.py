@@ -4,7 +4,7 @@ pkgrel = 0
 hostmakedepends = ["motif-on-qt"]
 makedepends = ["motif-on-qt"]
 provides = [f"xcolmix={pkgver}"]
-pkgdesc = "xcolmix, an RGB colour mixer, an XForms program on Qt"
+pkgdesc = "RGB colour mixer (xcolmix), an XForms program on Qt"
 license = "GPL-2.0-or-later"
 url = "https://packages.debian.org/sid/xcolmix"
 # Debian's copy of the release (upstream is gone), and Debian's patches

@@ -4,7 +4,7 @@ pkgrel = 0
 hostmakedepends = ["motif-on-qt"]
 makedepends = ["motif-on-qt"]
 provides = [f"xwatch={pkgver}"]
-pkgdesc = "xwatch, a log file watcher, an XForms program on Qt"
+pkgdesc = "Log file watcher (xwatch), an XForms program on Qt"
 license = "GPL-2.0-or-later"
 url = "https://packages.debian.org/sid/xwatch"
 # Debian's copy of the release (upstream is gone), and Debian's patches

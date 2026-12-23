@@ -31,7 +31,7 @@ Wayland) without libforms or libX11.
 for p in $(grep -v '^#' debian/patches/series); do patch -p1 -i debian/patches/$p; done
 
 %build
-export CFLAGS="%{optflags}" LDFLAGS="%{build_ldflags}"
+export CFLAGS="%{optflags}" LDFLAGS="%{?build_ldflags}"
 # Motif on Qt's -lforms, -lX11 and fdesign
 eval "$(motif-on-qt-env)"
 make CC="${CC:-cc}" FORMSINCL= FORMSLIB=-lforms COPTS="$CPPFLAGS $CFLAGS" LDFLAGS="$LDFLAGS"

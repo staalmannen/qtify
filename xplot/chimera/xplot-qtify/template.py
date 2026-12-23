@@ -4,7 +4,7 @@ pkgrel = 0
 hostmakedepends = ["motif-on-qt"]
 makedepends = ["motif-on-qt"]
 provides = [f"xplot={pkgver}"]
-pkgdesc = "xplot, a simple data plotter, an XForms program on Qt"
+pkgdesc = "Simple data plotter (xplot), an XForms program on Qt"
 license = "GPL-2.0-or-later"
 url = "https://packages.debian.org/sid/xplot"
 # Debian's copy of the release (upstream is gone), and Debian's patches
