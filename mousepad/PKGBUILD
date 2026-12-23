@@ -1,0 +1,78 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+pkgname=mousepad-qtify
+pkgver=0.5.10
+pkgrel=1
+_gsvver=4.8.4
+pkgdesc="Mousepad, the Xfce text editor (GTK 3), built on Qt with GTK made Qt"
+arch=(x86_64 aarch64)
+url="https://docs.xfce.org/apps/mousepad/start"
+license=(GPL-2.0-or-later LGPL-2.1-or-later)
+depends=(qt6-base glib2 cairo pango libxml2 fribidi)
+makedepends=(gtk-made-qt intltool meson ninja pkgconf)
+provides=(mousepad)
+conflicts=(mousepad)
+# Debian's copy of the Mousepad release; GtkSourceView 4 from GNOME, built
+# into the program
+source=("https://deb.debian.org/debian/pool/main/m/mousepad/mousepad_${pkgver}.orig.tar.bz2"
+        "https://download.gnome.org/sources/gtksourceview/4.8/gtksourceview-${_gsvver}.tar.xz")
+sha256sums=('6ebaf38d52bee5560d9650c52a693f8a6ed0a67d88cc938d73f7d5ce13552bad'
+            '7ec9d18fb283d1f84a3a3eff3b7a72b09a10c9c006597b3fbabbb5958420a87d')
+
+build() {
+  # GtkSourceView: its build makes a shared library, which would take the
+  # name of the system's (built on GTK); Mousepad links the static archives
+  # it makes on the way, from the build tree
+  gtk-made-qt-env meson setup gsv-build "gtksourceview-${_gsvver}" --prefix=/usr \
+    -Dgir=false -Dvapi=false -Dinstall_tests=false -Dgtk_doc=false
+  ninja -C gsv-build
+  local g="$srcdir/gtksourceview-${_gsvver}" b="$srcdir/gsv-build"
+  mkdir -p gsv-pc
+  cat > gsv-pc/gtksourceview-4.pc <<PC
+Name: gtksourceview-4
+Description: GtkSourceView from its build tree, for Mousepad only
+Version: ${_gsvver}
+Requires: glib-2.0 gobject-2.0 gio-2.0 gtk+-3.0 libxml-2.0 fribidi
+Libs: -L$b/gtksourceview -L$b/gtksourceview/completion-providers/words -Wl,--whole-archive,-lgtksourceview-4core,-lgtksourceview-4completionwords,--no-whole-archive
+Cflags: -I$g -I$b
+PC
+
+  cd "mousepad-${pkgver}"
+  PKG_CONFIG_PATH="$srcdir/gsv-pc" gtk-made-qt-env ./configure --prefix=/usr \
+    --disable-shared --enable-gtksourceview4 --disable-plugin-gspell --disable-plugin-shortcuts
+  # libmousepad is linked whole: its resources (the menus) register from
+  # a constructor that nothing else references
+  gtk-made-qt-env make \
+    mousepad_LDADD='-Wl,--whole-archive,.libs/libmousepad.a,--no-whole-archive $(GLIB_LIBS) $(GMODULE_LIBS) $(GTK_LIBS)'
+}
+
+check() {
+  cd "mousepad-${pkgver}"
+  # the main window, headless, with the schema from the build tree
+  local home="$srcdir/check-home"
+  mkdir -p "$home/schemas"
+  cp mousepad/org.xfce.mousepad.gschema.xml "$home/schemas/"
+  glib-compile-schemas "$home/schemas"
+  GSETTINGS_SCHEMA_DIR="$home/schemas" GSETTINGS_BACKEND=memory XDG_CONFIG_HOME="$home" \
+    QT_QPA_PLATFORM=offscreen GTKQT_AUTOQUIT=1500 ./mousepad/mousepad
+}
+
+package() {
+  cd "mousepad-${pkgver}"
+  make DESTDIR="$pkgdir" install
+  rm -f "$pkgdir"/usr/lib/libmousepad.a "$pkgdir"/usr/lib/libmousepad.la
+  # GtkSourceView's language and style files, where only this program
+  # looks: the wrapper adds them after the system's data directories
+  install -d "$pkgdir/usr/lib/mousepad-qtify" "$pkgdir/usr/share/mousepad-qtify"
+  mv "$pkgdir/usr/bin/mousepad" "$pkgdir/usr/lib/mousepad-qtify/mousepad"
+  DESTDIR="$srcdir/gsv-root" meson install -C "$srcdir/gsv-build" --no-rebuild >/dev/null
+  cp -r "$srcdir/gsv-root/usr/share/gtksourceview-4" "$pkgdir/usr/share/mousepad-qtify/"
+  cat > "$pkgdir/usr/bin/mousepad" <<'SH'
+#!/bin/sh
+# GtkSourceView's language and style files of this build come after any
+# the system has
+XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:/usr/share/mousepad-qtify"
+export XDG_DATA_DIRS
+exec /usr/lib/mousepad-qtify/mousepad "$@"
+SH
+  chmod 755 "$pkgdir/usr/bin/mousepad"
+}
