@@ -1,0 +1,12 @@
+usr/bin/clock
+usr/bin/textedit
+usr/bin/cmdtool
+usr/bin/shelltool
+usr/bin/props
+usr/share/man/man1/clock.1
+usr/share/man/man1/textedit.1
+usr/share/man/man1/cmdtool.1
+usr/share/man/man1/shelltool.1
+usr/share/man/man1/props.1
+usr/share/openwin
+etc/X11/xview

@@ -23,6 +23,25 @@ Copyright: The Open Group, Digital Equipment Corporation, XFree86 and others
 License: MIT
  See src/xaw/COPYING and src/xmu/COPYING.
 
+Files: src/xforms/* src/fdesign/* include/forms.h
+Copyright: T.C. Zhao, Mark Overmars, Jens Thoms Toerring and others
+ (XForms 1.2.4)
+License: LGPL-2.1+
+ On Debian systems the full text is in /usr/share/common-licenses/LGPL-2.1.
+
+Files: src/xview/*
+Copyright: 1989-1991 Sun Microsystems, Inc. (XView 3.2p1.4)
+License: XView
+ Sun's licence, in src/xview/LEGAL_NOTICE (installed with the package):
+ a nonexclusive, royalty-free copyright licence to use the code in
+ individual and commercial software; its notices are to be kept in the
+ documentation.
+
+Files: src/xview/clients/props/props.man
+Copyright: 2000 Martin Buck
+License: GPL
+ On Debian systems the full text is in /usr/share/common-licenses/GPL.
+
 Files: debian/*
 Copyright: 2026 qtify contributors
 License: CC0-1.0

@@ -1,0 +1,6 @@
+usr/bin/motif-on-qt-env
+usr/include/motif-on-qt
+usr/lib/*/motif-on-qt
+usr/lib/*/pkgconfig/motif-on-qt.pc
+usr/share/man/man1/fdesign-motif-on-qt.1
+usr/share/doc/motif-on-qt

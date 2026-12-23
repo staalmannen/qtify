@@ -1,18 +1,19 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=motif-on-qt
-pkgver=0.1_git202612231012
+pkgver=0.1_git202612231406
 pkgrel=0
-_commit=b68e39d5f0b517fdd55b0939a1230d09fe995a05
-pkgdesc="The Motif, Athena, Xt and Xlib C APIs on Qt 6: build Motif and Xaw programs without X11"
+_commit=f1d35da8f62240d230c74419c90cbe2c1fc75373
+pkgdesc="The Motif, Athena, Xt, Xlib, XForms and XView C APIs on Qt 6: build Motif and Xaw programs without X11"
 url="https://github.com/staalmannen/motif-on-qt"
 arch="all"
-license="LGPL-2.1-or-later AND MIT"
-depends_dev="qt6-qtbase-dev pkgconf"
+license="LGPL-2.1-or-later AND MIT AND custom"
+depends_dev="qt6-qtbase-dev pkgconf libtirpc-dev"
 makedepends="cmake samurai $depends_dev"
 # only a static library (and XForms' fdesign, a build tool): everything is in
-# -dev; fdesign's man page in -doc
-subpackages="$pkgname-dev $pkgname-doc"
+# -dev; fdesign's man page in -doc. XView's programs go in xview-clients-qtify
+# (first: -doc would take their man pages)
+subpackages="xview-clients-qtify:clients $pkgname-dev $pkgname-doc"
 source="motif-on-qt-$_commit.tar.gz::https://github.com/staalmannen/motif-on-qt/archive/$_commit.tar.gz"
 builddir="$srcdir/motif-on-qt-$_commit"
 # the regression tests need the examples, which are not built here
@@ -23,13 +24,27 @@ build() {
 		-DCMAKE_BUILD_TYPE=None \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
-		-DMQ_BUILD_EXAMPLES=OFF
+		-DMQ_BUILD_EXAMPLES=OFF \
+		-DMQ_BUILD_XVIEW_CLIENTS=ON
 	cmake --build build
 }
 
 package() {
 	DESTDIR="$pkgdir" cmake --install build
 	rm -rf "$pkgdir"/usr/share/doc
+}
+
+clients() {
+	pkgdesc="XView's OPEN LOOK clients (clock, textedit, cmdtool, props) on Qt 6"
+	license="custom"
+	provides="xview-clients"
+	local f
+	for f in clock textedit cmdtool shelltool props; do
+		amove usr/bin/$f usr/share/man/man1/$f.1
+	done
+	amove usr/share/openwin etc/X11/xview
+	install -Dm644 "$builddir"/src/xview/LEGAL_NOTICE \
+		"$subpkgdir"/usr/share/licenses/xview-clients-qtify/LEGAL_NOTICE
 }
 
 dev() {
@@ -39,5 +54,5 @@ dev() {
 }
 
 sha512sums="
-7500b8d8f0fdb911bec5a4c3211dc40903eb30931735b57b019c39092f514a248600cb53bf91b6acc79939904a86d7d3c62e08ee3c60e009a8a69a2e2e4db655  motif-on-qt-b68e39d5f0b517fdd55b0939a1230d09fe995a05.tar.gz
+1f9b957f56e019117d797899f99683f8d30ec31abd47943afd9ca6a9d710a76fe8a32d17e0a89873d8995052ec0a3cd233df268a410b3546ac86a47baa9bba41  motif-on-qt-f1d35da8f62240d230c74419c90cbe2c1fc75373.tar.gz
 "

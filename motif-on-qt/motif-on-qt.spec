@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit b68e39d5f0b517fdd55b0939a1230d09fe995a05
+%global commit f1d35da8f62240d230c74419c90cbe2c1fc75373
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612231012
+%global snapdate 202612231406
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -13,7 +13,7 @@ Name:           motif-on-qt
 Version:        0.1+git%{snapdate}.%{shortcommit}
 Release:        1%{?dist}
 Summary:        The Motif, Athena, Xt and Xlib C APIs on Qt 6
-License:        LGPL-2.1-or-later AND MIT
+License:        LGPL-2.1-or-later AND MIT AND LicenseRef-XView
 URL:            https://github.com/staalmannen/motif-on-qt
 Source0:        %{url}/archive/%{commit}/motif-on-qt-%{commit}.tar.gz
 
@@ -22,24 +22,38 @@ BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  pkgconfig(libtirpc)
 
 %description
 Motif on Qt implements the Xt/Motif C API, and the part of Xlib Motif
 programs use, on Qt 6: Motif programs compile unmodified and run as Qt
 applications, without X11 or libXm. The Athena widgets (libXaw), Xmu and
 the Xpm API are included, so Athena programs and programs that mix Motif
-with Athena widgets build too, and so is the XForms 1.2.4 library with
-its form designer, fdesign.
+with Athena widgets build too, and so are the XForms 1.2.4 library with
+its form designer, fdesign, and Sun's XView 3.2 (OPEN LOOK).
 
 %package devel
 Summary:        Headers, static library and build wrapper for Motif on Qt
 Requires:       cmake(Qt6Widgets)
 Requires:       pkgconfig
+Requires:       pkgconfig(libtirpc)
 
 %description devel
 Headers, the static library, linker scripts and pkg-config files for
 -lXm -lXt -lX11, and the motif-on-qt-env wrapper: run a program's build
-under motif-on-qt-env to build it against Motif on Qt.
+under motif-on-qt-env to build it against Motif on Qt. XForms (-lforms)
+and XView (-lxview -lolgx) link the same way.
+
+%package -n xview-clients-qtify
+Summary:        XView's OPEN LOOK clients (clock, textedit, cmdtool, props) on Qt 6
+License:        LicenseRef-XView
+Provides:       xview-clients = 3.2
+
+%description -n xview-clients-qtify
+The programs that came with Sun's XView toolkit - clock, the textedit
+editor, the cmdtool and shelltool terminals and the props workspace
+properties - built against Motif on Qt: OPEN LOOK programs that run as Qt
+applications, without X11.
 
 %prep
 %autosetup -n motif-on-qt-%{commit}
@@ -51,7 +65,8 @@ cmake -B build -S . \
     -DCMAKE_CXX_FLAGS_RELEASE="%{optflags}" \
     -DCMAKE_INSTALL_PREFIX=%{_prefix} \
     -DCMAKE_INSTALL_LIBDIR=%{_lib} \
-    -DMQ_BUILD_EXAMPLES=OFF
+    -DMQ_BUILD_EXAMPLES=OFF \
+    -DMQ_BUILD_XVIEW_CLIENTS=ON
 cmake --build build %{?_smp_mflags}
 
 %install
@@ -67,7 +82,27 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %{_libdir}/pkgconfig/motif-on-qt.pc
 %{_mandir}/man1/fdesign-motif-on-qt.1*
 
+%files -n xview-clients-qtify
+%license src/xview/LEGAL_NOTICE
+%{_bindir}/clock
+%{_bindir}/textedit
+%{_bindir}/cmdtool
+%{_bindir}/shelltool
+%{_bindir}/props
+%{_mandir}/man1/clock.1*
+%{_mandir}/man1/textedit.1*
+%{_mandir}/man1/cmdtool.1*
+%{_mandir}/man1/shelltool.1*
+%{_mandir}/man1/props.1*
+%{_datadir}/openwin/
+%dir %{_sysconfdir}/X11/xview
+%config(noreplace) %{_sysconfdir}/X11/xview/text_extras_menu
+%config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
+
 %changelog
+* Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612231406.f1d35da-1
+- Snapshot of motif-on-qt at f1d35da (the genuine XView 3.2 (-lxview -lolgx), and its clients in xview-clients-qtify)
+
 * Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612231012.b68e39d-1
 - Snapshot of motif-on-qt at b68e39d (the genuine XForms 1.2.4 library and fdesign)
 
