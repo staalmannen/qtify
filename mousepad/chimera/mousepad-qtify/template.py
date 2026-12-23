@@ -103,7 +103,9 @@ def check(self):
 def post_install(self):
     self.uninstall("usr/lib/libmousepad.a")
     self.uninstall("usr/lib/libmousepad.la")
-    self.rename("usr/bin/mousepad", "usr/lib/mousepad-qtify/mousepad", relative=False)
+    self.rename(
+        "usr/bin/mousepad", "usr/lib/mousepad-qtify/mousepad", relative=False
+    )
     self.do(
         "meson",
         "install",
@@ -115,6 +117,4 @@ def post_install(self):
     self.install_files(
         "gsv-root/usr/share/gtksourceview-4", "usr/share/mousepad-qtify"
     )
-    self.install_file(
-        self.files_path / "mousepad", "usr/bin", mode=0o755
-    )
+    self.install_file(self.files_path / "mousepad", "usr/bin", mode=0o755)

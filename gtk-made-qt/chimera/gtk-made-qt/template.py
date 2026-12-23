@@ -28,7 +28,7 @@ def post_install(self):
     self.uninstall("usr/share/doc")
 
 
-@subpackage("gtk-made-qt-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "at-spi2-core-devel",

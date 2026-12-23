@@ -64,6 +64,6 @@ def post_install(self):
     self.uninstall("usr/lib/*.la", glob=True)
 
 
-@subpackage("sylpheed-qtify-devel")
+@split("devel")
 def _(self):
     return self.default_devel()
