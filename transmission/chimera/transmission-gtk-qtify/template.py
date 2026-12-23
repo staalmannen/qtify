@@ -15,7 +15,7 @@ makedepends = [
     "curl-devel",
     "gtk-made-qt-devel",
     "libevent-devel",
-    "openssl3-devel",
+    "openssl4-devel",
     "zlib-ng-compat-devel",
 ]
 provides = ["transmission-gtk=3.00"]
