@@ -12,7 +12,7 @@ provides=(sylpheed)
 conflicts=(sylpheed)
 # Debian's copy of the release tarball
 source=("https://deb.debian.org/debian/pool/main/s/sylpheed/sylpheed_${pkgver}.orig.tar.bz2")
-sha256sums=('3e6ac156fa1f7c7b3a4e8a5b077488c77b49374318575bb9e32ae13b3655cbe7')
+sha256sums=('eb23e6bda2c02095dfb0130668cf7c75d1f256904e3a7337815b4da5cb72eb04')
 
 build() {
   cd "sylpheed-${pkgver}"

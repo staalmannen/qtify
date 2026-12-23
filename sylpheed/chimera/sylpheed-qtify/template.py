@@ -11,21 +11,23 @@ configure_args = [
 # its shipped configure is used as it is
 configure_gen = []
 hostmakedepends = ["gettext-devel", "pkgconf"]
-makedepends = ["gtk-made-qt-devel", "openssl3-devel"]
+makedepends = ["gtk-made-qt-devel", "openssl4-devel"]
 provides = ["sylpheed=3.7.0"]
 pkgdesc = "Sylpheed, the GTK 2 mail client, on Qt"
 license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
 url = "https://sylpheed.sraoss.jp"
 # Debian's copy of the release tarball
 source = f"https://deb.debian.org/debian/pool/main/s/sylpheed/sylpheed_{pkgver}.orig.tar.bz2"
-sha256 = "3e6ac156fa1f7c7b3a4e8a5b077488c77b49374318575bb9e32ae13b3655cbe7"
+sha256 = "eb23e6bda2c02095dfb0130668cf7c75d1f256904e3a7337815b4da5cb72eb04"
 # what gtk-made-qt-env --shared sets: GTK from GTK made Qt's shared
 # library, as the plugin library calls GTK too
-# clang 16 and GCC 14 make libsylph's pointer type mismatches errors
+# clang 16 and GCC 14 make libsylph's pointer type mismatches errors;
+# OpenSSL 4 dropped ASN1_STRING_data (both calls cast the result)
 tool_flags = {
     "CFLAGS": [
         "-Wno-error=incompatible-pointer-types",
         "-Wno-error=incompatible-function-pointer-types",
+        "-DASN1_STRING_data=ASN1_STRING_get0_data",
     ],
     "LDFLAGS": ["-L/usr/lib/gtk-made-qt/shared"],
 }
@@ -64,6 +66,6 @@ def post_install(self):
     self.uninstall("usr/lib/*.la", glob=True)
 
 
-@subpackage("sylpheed-qtify-devel")
+@split("devel")
 def _(self):
     return self.default_devel()

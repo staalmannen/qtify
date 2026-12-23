@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch gtk-made-qt.spec
-%global commit 39b63c30223bbca3cfeb43060d7627e2e45b19e4
+%global commit c8949760394659fce5fc7feec609c28f3b5b9050
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202611261644
+%global snapdate 202612230506
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -84,6 +84,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %{_libdir}/pkgconfig/*.pc
 
 %changelog
+* Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.2.0+git202612230506.c894976-1
+- Snapshot of gtk-made-qt at c894976 (Mousepad: menus from GMenuModel as GtkMenuItems, GtkSourceView support, GTK 3 box expansion, file filters by mime type, print dialog tabs, detachable notebook tabs)
+
 * Thu Nov 26 2026 staalmannen <staal1978@gmail.com> - 0.2.0+git202611261644.39b63c3-1
 - Snapshot of gtk-made-qt at 39b63c3 (tree models through the interface, filter and sort models, cell renderer classes, GTK 3 pieces for Transmission; gtkrc and CSS)
 

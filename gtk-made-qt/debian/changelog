@@ -1,3 +1,12 @@
+gtk-made-qt (0.2.0+git202612230506.c894976-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/gtk-made-qt at c894976
+    (Mousepad: menus from GMenuModel as GtkMenuItems, GtkSourceView support,
+    GTK 3 box expansion, file filters by mime type, print dialog tabs,
+    detachable notebook tabs).
+
+ -- staalmannen <staal1978@gmail.com>  Wed, 23 Dec 2026 05:06:20 +0000
+
 gtk-made-qt (0.2.0+git202611261644.39b63c3-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/gtk-made-qt at 39b63c3 (tree

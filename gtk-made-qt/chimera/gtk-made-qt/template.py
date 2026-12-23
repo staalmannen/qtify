@@ -1,7 +1,7 @@
 pkgname = "gtk-made-qt"
-pkgver = "0.2.0_git202611261644"
+pkgver = "0.2.0_git202612230506"
 pkgrel = 0
-_commit = "39b63c30223bbca3cfeb43060d7627e2e45b19e4"
+_commit = "c8949760394659fce5fc7feec609c28f3b5b9050"
 build_style = "cmake"
 configure_args = ["-DGTKQT_BUILD_EXAMPLES=OFF", "-DGTKQT_BUILD_TESTS=OFF"]
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
@@ -19,7 +19,7 @@ pkgdesc = "GTK 1.2/2/3/4 C API on Qt 6"
 license = "LGPL-2.1-or-later"
 url = "https://github.com/staalmannen/gtk-made-qt"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "8917ff4bf44172d99b6c8a43c4a616b9c3d6dcf64a2f05a8aafcf3a7d62b35b0"
+sha256 = "84e6e40cae9e912e803f1efaa8ec2d6454feaffcb120fc1ba716b7ca62954ded"
 # the static archive must not hold LTO bitcode; the tests need the examples
 options = ["!lto", "!check"]
 
@@ -28,7 +28,7 @@ def post_install(self):
     self.uninstall("usr/share/doc")
 
 
-@subpackage("gtk-made-qt-devel")
+@split("devel")
 def _(self):
     self.depends += [
         "at-spi2-core-devel",

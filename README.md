@@ -10,7 +10,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
-| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 39b63c3 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
+| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot c894976 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
 | [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 5704888 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [leafpad](leafpad) (GTK 2) | 0.8.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `leafpad-qtify.spec` | `debian/` |
 | [xmms](xmms) (GTK 1.2) | 1.2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xmms-qtify.spec` | `debian/` |
@@ -22,6 +22,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | [sylpheed](sylpheed) (GTK 2) | 3.7.0 | `PKGBUILD` | `APKBUILD` | `chimera/` | `sylpheed-qtify.spec` | `debian/` |
 | [xournal](xournal) (GTK 2) | 0.4.8.2016 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xournal-qtify.spec` | `debian/` |
 | [transmission](transmission) (GTK 3) | 3.00 | `PKGBUILD` | `APKBUILD` | `chimera/` | `transmission-gtk-qtify.spec` | `debian/` |
+| [mousepad](mousepad) (GTK 3) | 0.5.10 | `PKGBUILD` | `APKBUILD` | `chimera/` | `mousepad-qtify.spec` | `debian/` |
 | [grace](grace) (Motif + Xbae) | 5.1.25 | `PKGBUILD` | none (musl, see its README) | none | `grace-qtify.spec` | `debian/` |
 
 Applications are named `<program>-qtify` and provide / conflict with the
@@ -55,6 +56,18 @@ static library and the `gtk-made-qt-env` / `motif-on-qt-env` build wrappers.
   glib-gettext's `/usr/lib/locale` on musl. (The build machine allows no
   user namespaces, so cbuild's sandbox ran without one; the recipes do
   not depend on that.)
+  Rebuilt on 2026-12-23 with cports of 2026-12-22 (the Chimera root entered
+  with pivot_root rather than chroot, so cbuild's sandbox runs as meant):
+  every package builds and passes its check. That needed the subpackage
+  decorator `@split`, `openssl4-devel` (OpenSSL 4) for Sylpheed and
+  Transmission, and `<algorithm>` for DDD with the new libc++.
+- **Mousepad** (GTK 3, GtkSourceView built in): built with every recipe
+  here (.deb and RPM on Ubuntu 24.04, abuild in Alpine 3.25, cbuild, the
+  PKGBUILD's functions as makepkg runs them), installed on Ubuntu, Alpine
+  and Chimera and started headless; compared with the same version on
+  real GTK 3 (see mousepad/README.md). The Alpine 3.25 build (GCC 15)
+  found GtkTextView and GtkTextBuffer class members declared with the
+  wrong types in gtk-made-qt; fixed in c894976.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23
@@ -102,8 +115,8 @@ cp -a ~/qtify/gtk-made-qt/chimera/* ~/cports/user/
 cp -a ~/qtify/xmms/chimera/* ~/cports/user/
 cd ~/cports && ./cbuild pkg user/xmms-qtify
 ```
-(`motif-on-qt`, `leafpad`, `xpdf3`, `nedit`, `asunder`, `galculator` and
-`ddd` the same way.)
+(`motif-on-qt`, `leafpad`, `xpdf3`, `nedit`, `asunder`, `galculator`,
+`ddd`, `sylpheed`, `xournal`, `transmission` and `mousepad` the same way.)
 
 ### Fedora / openSUSE
 ```sh

@@ -1,0 +1,28 @@
+Source: mousepad-qtify
+Section: editors
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               gtk-made-qt-dev,
+               intltool,
+               libglib2.0-dev,
+               libglib2.0-dev-bin,
+               libxml2-dev,
+               libfribidi-dev,
+               meson,
+               ninja-build,
+               pkgconf | pkg-config
+Standards-Version: 4.6.2
+Homepage: https://docs.xfce.org/apps/mousepad/start
+Rules-Requires-Root: no
+
+Package: mousepad-qtify
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Provides: mousepad
+Conflicts: mousepad
+Replaces: mousepad
+Description: Mousepad, the Xfce text editor (GTK 3), built on Qt
+ Mousepad is the Xfce desktop's text editor. This package builds its
+ unmodified GTK 3 source, with the GtkSourceView 4 library it edits with,
+ against GTK made Qt: it runs as a Qt application without GTK.

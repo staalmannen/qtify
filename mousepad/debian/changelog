@@ -1,0 +1,5 @@
+mousepad-qtify (0.5.10-1) unstable; urgency=medium
+
+  * Mousepad 0.5.10 with GtkSourceView 4.8.4 built against GTK made Qt.
+
+ -- staalmannen <staal1978@gmail.com>  Wed, 23 Dec 2026 12:00:00 +0000
