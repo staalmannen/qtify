@@ -19,9 +19,11 @@ source = (
 )
 sha256 = "b87517a6c3f9611566347e283a2cf931fa369919b553536a2235e63402f4ee89"
 # what motif-on-qt-env sets: Motif, Athena, Xt and Xlib from Motif on Qt
+# SourceCode.C uses std::lower_bound without <algorithm>, which LLVM's
+# libc++ no longer brings in through other headers
 tool_flags = {
     "CFLAGS": ["-I/usr/include/motif-on-qt"],
-    "CXXFLAGS": ["-I/usr/include/motif-on-qt"],
+    "CXXFLAGS": ["-I/usr/include/motif-on-qt", "-include", "algorithm"],
     "LDFLAGS": ["-L/usr/lib/motif-on-qt"],
 }
 env = {"PKG_CONFIG_PATH": "/usr/lib/motif-on-qt/pkgconfig"}
