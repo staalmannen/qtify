@@ -1,15 +1,14 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
-pkgname=motif-on-qt-git
+pkgbase=motif-on-qt-git
+pkgname=(motif-on-qt-git xview-clients-qtify-git)
 pkgver=r1
 pkgrel=1
-pkgdesc="The Motif, Athena, Xt and Xlib APIs on Qt 6: build Motif and Xaw programs without X11"
+pkgdesc="The Motif, Athena, Xt, Xlib, XForms and XView APIs on Qt 6: build Motif and Xaw programs without X11"
 arch=(x86_64 aarch64)
 url="https://github.com/staalmannen/motif-on-qt"
 license=(LGPL-2.1-or-later MIT)
-depends=(qt6-base)
+depends=(qt6-base libtirpc)
 makedepends=(cmake git)
-provides=(motif-on-qt)
-conflicts=(motif-on-qt)
 options=(staticlibs !lto)
 source=("git+https://github.com/staalmannen/motif-on-qt.git")
 sha256sums=(SKIP)
@@ -21,11 +20,37 @@ pkgver() {
 
 build() {
   cmake -B build -S motif-on-qt -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
-    -DMQ_BUILD_EXAMPLES=OFF
+    -DMQ_BUILD_EXAMPLES=OFF -DMQ_BUILD_XVIEW_CLIENTS=ON
   cmake --build build
 }
 
-package() {
+_clients=(usr/bin/{clock,textedit,cmdtool,shelltool,props}
+  usr/share/man/man1/{clock,textedit,cmdtool,shelltool,props}.1
+  usr/share/openwin etc/X11/xview)
+
+package_motif-on-qt-git() {
+  provides=(motif-on-qt)
+  conflicts=(motif-on-qt)
   DESTDIR="$pkgdir" cmake --install build
+  local f
+  for f in "${_clients[@]}"; do rm -r "$pkgdir/$f"; done
+  rmdir "$pkgdir/etc/X11" "$pkgdir/etc"
+}
+
+package_xview-clients-qtify-git() {
+  pkgdesc="XView's OPEN LOOK clients (clock, textedit, cmdtool, props) on Qt 6"
+  license=(custom)
+  depends=(qt6-base libtirpc)
+  provides=(xview-clients)
+  conflicts=(xview-clients)
+  backup=(etc/X11/xview/text_extras_menu etc/X11/xview/ttyswrc)
+  local tmp="$srcdir/clients-root" f
+  rm -rf "$tmp"
+  DESTDIR="$tmp" cmake --install build
+  for f in "${_clients[@]}"; do
+    mkdir -p "$pkgdir/$(dirname "$f")"
+    mv "$tmp/$f" "$pkgdir/$f"
+  done
+  install -Dm644 motif-on-qt/src/xview/LEGAL_NOTICE "$pkgdir/usr/share/licenses/xview-clients-qtify-git/LEGAL_NOTICE"
 }
 

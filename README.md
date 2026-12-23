@@ -11,7 +11,8 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
 | [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot c894976 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
-| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 5704888 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
+| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 0b24d22 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
+| [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
 | [leafpad](leafpad) (GTK 2) | 0.8.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `leafpad-qtify.spec` | `debian/` |
 | [xmms](xmms) (GTK 1.2) | 1.2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xmms-qtify.spec` | `debian/` |
 | [xpdf3](xpdf3) (Motif) | 3.04+git20260802 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xpdf-qtify.spec` | `debian/` |
@@ -84,6 +85,16 @@ static library and the `gtk-made-qt-env` / `motif-on-qt-env` build wrappers.
   runs found two motif-on-qt bugs, both fixed: a Qt 6.10 Q_OBJECT check,
   and windows deleted by Qt's exit-time cleanup after the platform plugin
   (XForms programs call exit() from a callback).
+- **XView's clients** (clock, textedit, cmdtool/shelltool, props, split
+  from motif-on-qt, which now carries the genuine XView 3.2): built with
+  every recipe here (.deb and RPM on Ubuntu 24.04, abuild in Alpine 3.25,
+  cbuild with cports of 2026-12-22, the PKGBUILD's functions as makepkg
+  runs them), installed on Ubuntu, Alpine and Chimera and started there
+  (cmdtool with a shell in its terminal); compared with real XView under
+  Xvfb (screenshots in motif-on-qt's README). The musl and clang builds
+  found XView needing `va_copy`, `sigisemptyset`, POSIX regex, `getwd`,
+  `sys_errlist` and no fortify (it declares C library functions itself),
+  and an error message printed into itself; all fixed in motif-on-qt.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23
