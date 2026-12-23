@@ -1,0 +1,18 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: mousepad
+Source: https://gitlab.xfce.org/apps/mousepad
+
+Files: *
+Copyright: 2005-2023 Mousepad authors (Erik Harrison, Nick Schermer, Matthew Brush, Gaël Bonithon and contributors)
+License: GPL-2+
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-2.
+
+Files: gtksourceview/*
+Copyright: 1998-2022 GtkSourceView authors and contributors
+License: LGPL-2.1+
+ On Debian systems the full text is in /usr/share/common-licenses/LGPL-2.1.
+
+Files: debian/*
+Copyright: 2026 qtify contributors
+License: CC0-1.0
+ On Debian systems the full text is in /usr/share/common-licenses/CC0-1.0.

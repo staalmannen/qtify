@@ -1,0 +1,62 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# debhelper only sets its flags when they are unset; gtk-made-qt-env puts
+# its own -L in front of these
+export LDFLAGS := $(shell dpkg-buildflags --get LDFLAGS)
+
+PKG = debian/mousepad-qtify
+GSV = $(CURDIR)/debian/gsv-build
+
+%:
+	dh $@
+
+# the release's configure is used as it is
+override_dh_autoreconf:
+
+# GtkSourceView: its build makes a shared library, which would take the
+# name of the system's (built on GTK); Mousepad links the static archives
+# it makes on the way, from the build tree
+override_dh_auto_configure:
+	gtk-made-qt-env meson setup $(GSV) gtksourceview --prefix=/usr \
+		-Dgir=false -Dvapi=false -Dinstall_tests=false -Dgtk_doc=false
+	ninja -C $(GSV)
+	mkdir -p debian/gsv-pc
+	printf '%s\n' 'Name: gtksourceview-4' \
+		'Description: GtkSourceView from its build tree, for Mousepad only' \
+		'Version: 4.8.4' \
+		'Requires: glib-2.0 gobject-2.0 gio-2.0 gtk+-3.0 libxml-2.0 fribidi' \
+		'Libs: -L$(GSV)/gtksourceview -L$(GSV)/gtksourceview/completion-providers/words -Wl,--whole-archive,-lgtksourceview-4core,-lgtksourceview-4completionwords,--no-whole-archive' \
+		'Cflags: -I$(CURDIR)/gtksourceview -I$(GSV)' > debian/gsv-pc/gtksourceview-4.pc
+	PKG_CONFIG_PATH=$(CURDIR)/debian/gsv-pc gtk-made-qt-env dh_auto_configure -- \
+		--disable-shared --enable-gtksourceview4 --disable-plugin-gspell --disable-plugin-shortcuts
+
+# libmousepad is linked whole: its resources (the menus) register from a
+# constructor that nothing else references
+override_dh_auto_build:
+	gtk-made-qt-env dh_auto_build -- \
+		mousepad_LDADD='-Wl,--whole-archive,.libs/libmousepad.a,--no-whole-archive $$(GLIB_LIBS) $$(GMODULE_LIBS) $$(GTK_LIBS)'
+
+# the main window, headless, with the schema from the build tree
+override_dh_auto_test:
+	mkdir -p debian/check-home/schemas
+	cp mousepad/org.xfce.mousepad.gschema.xml debian/check-home/schemas/
+	glib-compile-schemas debian/check-home/schemas
+	GSETTINGS_SCHEMA_DIR=$(CURDIR)/debian/check-home/schemas GSETTINGS_BACKEND=memory \
+		XDG_CONFIG_HOME=$(CURDIR)/debian/check-home QT_QPA_PLATFORM=offscreen GTKQT_AUTOQUIT=1500 ./mousepad/mousepad
+
+# GtkSourceView's language and style files, where only this program looks:
+# the wrapper adds them after the system's data directories
+override_dh_auto_install:
+	$(MAKE) DESTDIR=$(CURDIR)/$(PKG) install
+	rm -f $(PKG)/usr/lib/*/libmousepad.a $(PKG)/usr/lib/*/libmousepad.la
+	find $(PKG)/usr/lib -type d -empty -delete
+	install -d $(PKG)/usr/lib/mousepad-qtify $(PKG)/usr/share/mousepad-qtify
+	mv $(PKG)/usr/bin/mousepad $(PKG)/usr/lib/mousepad-qtify/mousepad
+	DESTDIR=$(CURDIR)/debian/gsv-root meson install -C $(GSV) --no-rebuild >/dev/null
+	cp -r debian/gsv-root/usr/share/gtksourceview-4 $(PKG)/usr/share/mousepad-qtify/
+	install -m755 debian/mousepad.sh $(PKG)/usr/bin/mousepad
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf debian/gsv-build debian/gsv-pc debian/gsv-root debian/check-home

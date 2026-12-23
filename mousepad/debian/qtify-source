@@ -1,0 +1,7 @@
+# Upstream sources for tools/build-deb.sh: Debian's copy of the Mousepad
+# release, and GtkSourceView 4 from GNOME, built into the program
+SOURCE_URL=https://deb.debian.org/debian/pool/main/m/mousepad/mousepad_0.5.10.orig.tar.bz2
+SOURCE_SHA256=6ebaf38d52bee5560d9650c52a693f8a6ed0a67d88cc938d73f7d5ce13552bad
+SOURCE_COMPONENTS="gtksourceview"
+SOURCE_URL_gtksourceview=https://download.gnome.org/sources/gtksourceview/4.8/gtksourceview-4.8.4.tar.xz
+SOURCE_SHA256_gtksourceview=7ec9d18fb283d1f84a3a3eff3b7a72b09a10c9c006597b3fbabbb5958420a87d
