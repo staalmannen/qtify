@@ -13,7 +13,7 @@ This roadmap outlines a phased strategy for populating the `qtify` repository us
 | **Phase 3** | Modern GTK 3/4 Stepping Stones | **Mousepad**, **Transmission**, **Audacious (GTK)** | GTK 3 / GTK 4 | Stresses `GApplication`, `GMenu`, & subclassing | `GtkSourceView`, CSS styling approximations |
 | **Phase 4** | Legacy GIMP ("KIMP 2.10") | **GIMP 2.10** | GTK 2 + GEGL/Babl | Major milestone: full creative suite on Qt 6 | Heavy `GdkPixbuf`, custom docks, tablet/XInput |
 | **Phase 5** | Modern "KIMP 3.0" | **GIMP 3.0** | GTK 3 + GEGL/Babl | Ultimate showcase: modern GIMP unmodified on Qt 6 | GTK 3 CSS engine, modern `GdkMonitor`/Wayland APIs |
-| **Phase 6** | Other Legacy X Toolkits | **xcolmix**, **mancala**, **xwatch**, **xplot**, **kali** (XForms); XView's own clients | XForms / XView (in `motif-on-qt`) | Lets distributions drop `libforms` (and gives XView programs a home again) | XForms done (the genuine library, with `fdesign`); XView's Notifier and attribute lists |
+| **Phase 6** | Other Legacy X Toolkits | **xcolmix**, **mancala**, **xwatch**, **xplot**, **kali** (XForms); XView's own clients | XForms / XView (in `motif-on-qt`) | Lets distributions drop `libforms` (and gives XView programs a home again) | XForms done (the genuine library, with `fdesign`); XView done (the genuine library; its clients packaged) |
 
 ---
 
@@ -68,16 +68,17 @@ Historical KIMP from 1998: https://krita.org/en/posts/2009/the-history-of-kimage
 ---
 
 ## Phase 6: Other Legacy X Toolkits (XForms and XView on `motif-on-qt`)
-**Goal:** Run unmodified XForms and XView programs through the thin shims in
-`motif-on-qt` (built into the same `libmotif-on-qt.a`, link names `forms`,
-`xview`, `olgx`), so that distributions can retire one more X11-only
-library. Athena (libXaw) is already covered; XForms is next.
+**Goal:** Run unmodified XForms and XView programs on `motif-on-qt` (link
+names `forms`, `xview`, `olgx`), so that distributions can retire one more
+X11-only library. Athena (libXaw) is already covered. Both toolkits turned
+out to run best as their genuine libraries on motif-on-qt's Xlib, as
+libXaw does, rather than as shims over Qt widgets.
 
 **Why it matters:** Debian still ships XForms 1.2.4 (source package
 `libforms`) only for a handful of small programs. If those build unmodified
 against `motif-on-qt`, `libforms` has no reason left to stay. XView was
 dropped from Debian years ago; its programs have no toolkit to build
-against at all, so the shim gives them one.
+against at all, so motif-on-qt gives them one.
 
 ### XForms targets (all in Debian sid, `Build-Depends: libforms-dev`)
 Every Debian package that builds against XForms today:
@@ -109,19 +110,24 @@ build runs its `-convert`, and the designer itself runs on Qt.*
 No current distribution package builds against XView, so start from what
 ships with the toolkit: the clients in the xview 3.2p1.4 source (`clock`,
 `textedit`, ...) and the examples of O'Reilly's *XView Programming
-Manual*. Classic XView applications worth looking for (source availability
+Manual*. *Done: motif-on-qt carries the genuine XView 3.2p1.4 (Cojot's
+fork); `clock`, `textedit`, `cmdtool`/`shelltool` and `props` are packaged
+as `xview-clients-qtify`, and the 95 programs of its `contrib/examples` build
+and run.* Classic XView applications worth looking for (source availability
 not yet checked): **ftptool**, **workman**, **xvgr** (the XView ancestor
 of Grace, a nice pair with XmGrace) and **calentool**.
 
 ### Hurdles
-* XView's shim is small today (about 500-600 lines): every program will
-  grow it, and that growth is the real deliverable.
+* XView needed Xlib work too (the event queue length it reads directly,
+  window attributes, passive grabs, X window borders, bitmap fonts for the
+  OPEN LOOK glyph font) and a guard: its notifier replaces `read`,
+  `select` and `fcntl` for the whole process, which Qt's threads must not
+  run into.
 * XForms needed only Xlib work (windows programs create themselves, an X
   event queue, the connection fd XForms waits on with `select()`, window
   manager hints): the library itself is XForms' own.
-* XView: the Notifier instead of Xt's main loop, attribute lists
-  (`xv_create`/`xv_set`/`xv_get`), Textsw and Canvas packages, libolgx
-  drawing.
+* XView builds on musl and with clang only with small fixes (three
+  patches in motif-on-qt's `src/xview/patches/`).
 
 ### Later: CDE
 The CDE applications (dtpad, dtcalc, dtfile, dtterm ...) are Motif
@@ -141,27 +147,18 @@ Front Panel) does not, on X11 or Wayland.
 
 ---
 
-## TODO: XView proof-of-concept apps
+## XView applications beyond its own clients
 
-The XView path in `motif-on-qt` is a thin Qt shim (`xview-on-qt`), not an ABI
-port of Sun libxview. These clients are ordered so each one forces the next
-missing package. None of them should be packaged until the shim covers the
-calls that client actually uses.
+XView runs as the genuine library, so programs need no shim work, only
+whatever Xlib they use beyond what XView does. Candidates, source
+availability not yet checked:
 
-### Now (matches the current subset: frame, panel, button, message, text, slider, canvas, menu, scrollbar, notice, olgx)
+* **WorkMan** (CD player), **ftptool**, **calentool**, **xvgr** (the XView
+  ancestor of Grace, a nice pair with XmGrace).
+* The examples of O'Reilly's *XView Programming Manual*.
 
-* **`xview-hello`** (already in `motif-on-qt/examples/xview_hello.c`). Packaging smoke test: one window, panel items, olgx canvas. First `PKGBUILD` once the library installs.
-* **OpenWindows `clock`**. Small client: frame, canvas, a timer. Analog face can be olgx or plain canvas drawing. Best first *real* binary.
-* **`calctool` (XView build)**. The usual OPEN LOOK screenshot. Dense `PANEL_BUTTON` grid, a numeric display, optional choice/mode keys. Stays inside panel items; no textsw.
-* **`props` (workspace properties), reduced**. Many control types in one window (choices, sliders, text, checkboxes). Use it as a coverage driver, not as a full OpenWindows settings clone. Checkboxes and exclusive choices are the next shim items it will demand.
+### Not targets
 
-### Next (needs packages the shim does not have yet)
-
-* **`textedit`**. The OPEN LOOK editor. Blocked on `TEXTSW` (and a scrollbar tied to it). Worth doing once panel coverage is boring.
-* **WorkMan**. Third-party CD player still remembered as an XView app. Small UI (buttons, slider, text) but needs the real Sun attribute names before an unmodified build is realistic.
-* **`cmdtool` / `shelltool`**. Terminal. Blocked on `TTY`/`TTYSW` and a pty. Last among these; little value until the rest of the panel set works.
-
-### Explicitly not POC targets
-
-* **`olwm` / `olvwm`**. Window managers. They fight the Qt platform plugin instead of exercising widgets.
-* **`mailtool` / `filemgr`**. Too large, and they need drag-and-drop, notices, and text that the shim does not have.
+* **`olwm` / `olvwm`**. Window managers: they need a real X server.
+* **`mailtool` / `filemgr`**. OpenWindows DeskSet programs, not part of
+  XView's source.

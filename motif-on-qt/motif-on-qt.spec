@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit f1d35da8f62240d230c74419c90cbe2c1fc75373
+%global commit 0b24d220453694044897d1e8526bebf9386abc5b
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612231406
+%global snapdate 202612231426
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -100,8 +100,8 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
-* Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612231406.f1d35da-1
-- Snapshot of motif-on-qt at f1d35da (the genuine XView 3.2 (-lxview -lolgx), and its clients in xview-clients-qtify)
+* Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612231426.0b24d22-1
+- Snapshot of motif-on-qt at 0b24d22 (the genuine XView 3.2 (-lxview -lolgx), and its clients in xview-clients-qtify)
 
 * Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612231012.b68e39d-1
 - Snapshot of motif-on-qt at b68e39d (the genuine XForms 1.2.4 library and fdesign)

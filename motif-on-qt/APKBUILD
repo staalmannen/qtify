@@ -1,9 +1,9 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=motif-on-qt
-pkgver=0.1_git202612231406
+pkgver=0.1_git202612231426
 pkgrel=0
-_commit=f1d35da8f62240d230c74419c90cbe2c1fc75373
+_commit=0b24d220453694044897d1e8526bebf9386abc5b
 pkgdesc="The Motif, Athena, Xt, Xlib, XForms and XView C APIs on Qt 6: build Motif and Xaw programs without X11"
 url="https://github.com/staalmannen/motif-on-qt"
 arch="all"
@@ -12,8 +12,9 @@ depends_dev="qt6-qtbase-dev pkgconf libtirpc-dev"
 makedepends="cmake samurai $depends_dev"
 # only a static library (and XForms' fdesign, a build tool): everything is in
 # -dev; fdesign's man page in -doc. XView's programs go in xview-clients-qtify
-# (first: -doc would take their man pages)
-subpackages="xview-clients-qtify:clients $pkgname-dev $pkgname-doc"
+# and their man pages in its -doc (first: $pkgname-doc would take them)
+subpackages="xview-clients-qtify-doc:clients_doc:noarch xview-clients-qtify:clients
+	$pkgname-dev $pkgname-doc"
 source="motif-on-qt-$_commit.tar.gz::https://github.com/staalmannen/motif-on-qt/archive/$_commit.tar.gz"
 builddir="$srcdir/motif-on-qt-$_commit"
 # the regression tests need the examples, which are not built here
@@ -40,11 +41,22 @@ clients() {
 	provides="xview-clients"
 	local f
 	for f in clock textedit cmdtool shelltool props; do
-		amove usr/bin/$f usr/share/man/man1/$f.1
+		amove usr/bin/$f
 	done
 	amove usr/share/openwin etc/X11/xview
 	install -Dm644 "$builddir"/src/xview/LEGAL_NOTICE \
 		"$subpkgdir"/usr/share/licenses/xview-clients-qtify/LEGAL_NOTICE
+}
+
+clients_doc() {
+	pkgdesc="XView's OPEN LOOK clients on Qt 6 (documentation)"
+	license="custom AND GPL-2.0-or-later"
+	install_if="docs xview-clients-qtify=$pkgver-r$pkgrel"
+	local f
+	for f in clock textedit cmdtool shelltool props; do
+		amove usr/share/man/man1/$f.1
+	done
+	gzip -9n "$subpkgdir"/usr/share/man/man1/*.1
 }
 
 dev() {
@@ -54,5 +66,5 @@ dev() {
 }
 
 sha512sums="
-1f9b957f56e019117d797899f99683f8d30ec31abd47943afd9ca6a9d710a76fe8a32d17e0a89873d8995052ec0a3cd233df268a410b3546ac86a47baa9bba41  motif-on-qt-f1d35da8f62240d230c74419c90cbe2c1fc75373.tar.gz
+4fd35c1b9552830982c51ea1d32621cd7246f712603638dc4fcd5357ebbfe309a1387a75fc9da6087b5d8c975a57956770dbf84bac4729b0c6d5ca8993fcb603  motif-on-qt-0b24d220453694044897d1e8526bebf9386abc5b.tar.gz
 "

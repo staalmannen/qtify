@@ -34,6 +34,7 @@ package_motif-on-qt-git() {
   DESTDIR="$pkgdir" cmake --install build
   local f
   for f in "${_clients[@]}"; do rm -r "$pkgdir/$f"; done
+  rmdir "$pkgdir/etc/X11" "$pkgdir/etc"
 }
 
 package_xview-clients-qtify-git() {
@@ -50,6 +51,6 @@ package_xview-clients-qtify-git() {
     mkdir -p "$pkgdir/$(dirname "$f")"
     mv "$tmp/$f" "$pkgdir/$f"
   done
-  install -Dm644 motif-on-qt/src/xview/LEGAL_NOTICE "$pkgdir/usr/share/licenses/$pkgname/LEGAL_NOTICE"
+  install -Dm644 motif-on-qt/src/xview/LEGAL_NOTICE "$pkgdir/usr/share/licenses/xview-clients-qtify-git/LEGAL_NOTICE"
 }
 
