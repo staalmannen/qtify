@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit 57048882e5b0db1e0f2e7f19a72818d57bfa4192
+%global commit b68e39d5f0b517fdd55b0939a1230d09fe995a05
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202611251844
+%global snapdate 202612231012
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -28,7 +28,8 @@ Motif on Qt implements the Xt/Motif C API, and the part of Xlib Motif
 programs use, on Qt 6: Motif programs compile unmodified and run as Qt
 applications, without X11 or libXm. The Athena widgets (libXaw), Xmu and
 the Xpm API are included, so Athena programs and programs that mix Motif
-with Athena widgets build too.
+with Athena widgets build too, and so is the XForms 1.2.4 library with
+its form designer, fdesign.
 
 %package devel
 Summary:        Headers, static library and build wrapper for Motif on Qt
@@ -64,9 +65,13 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %{_includedir}/motif-on-qt/
 %{_libdir}/motif-on-qt/
 %{_libdir}/pkgconfig/motif-on-qt.pc
+%{_mandir}/man1/fdesign-motif-on-qt.1*
 
 %changelog
-* Wed Nov 25 2026 staalmannen <staal1978@gmail.com> - 0.1+git202611251844.5704888-1
+* Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612231012.b68e39d-1
+- Snapshot of motif-on-qt at b68e39d (the genuine XForms 1.2.4 library and fdesign)
+
+* Wed Nov 25 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612231012.5704888-1
 - Snapshot of motif-on-qt at 5704888 (Grace: bitmap clip masks, realized dialogs, Manager GCs, Xt converters)
 
 * Wed Nov 18 2026 staalmannen <staal1978@gmail.com> - 0.1+git202611180246.24c2cc2-1

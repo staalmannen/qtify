@@ -1,0 +1,41 @@
+From: Boyuan Yang <byang@debian.org>
+Date: Tue, 17 Dec 2024 10:53:40 -0500
+Subject: doc/xwatch.yo: Add Debian-specific notes
+
+Patch originally added as debian/xwatch.yo.debian-patch.
+
+Forwarded: no
+---
+ doc/xwatch.yo | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/doc/xwatch.yo b/doc/xwatch.yo
+index 7cbc0a9..f7278f2 100644
+--- a/doc/xwatch.yo
++++ b/doc/xwatch.yo
+@@ -30,6 +30,10 @@ chapter(Introduction)
+     club in his free time ;). Instructions on where and how to get the XForms
+     library are in the tt(Makefile), contained in tt(xwatch)'s distribution.
+ 
++    bf(Debian maintainer note:) XWatch doesn't have an active upstream
++    maintainer.  If you are interested in taking over this package, please see
++    the file /usr/share/doc/xwatch/README.debian
++
+ chapter(Using xwatch)
+ 
+     You typically start tt(xwatch) when activating an X session; e.g.,
+@@ -156,6 +160,14 @@ sect(Options to the xwatch program)
+         Brokken, tt(frank@icce.rug.nl) for the code).
+ 
+     endit()
++
++    bf(Debian Maintainer's note: Applications defaults are stored in
++    /etc/X11/app-defaults/XWatch .  System adminitrators who want to
++    customize xwatch globally may also create a file
++    /etc/X11/Xresources/xwatch for these configurations by prefixing
++    the entries with Xwatch  (see /usr/share/doc/xwatch/README.Debian
++    for an example).  Individual users can make the same types of
++    changes in their ~/.Xdefaults or ~/.Xresources files.)
+     
+     Before you extensively use the options, create an application defaults
+     file tt(/usr/lib/X11/app-defaults/XWatch). You can do so by copying the

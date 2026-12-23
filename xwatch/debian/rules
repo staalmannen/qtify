@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+%:
+	dh $@
+
+# Motif on Qt's -lforms, -lX11 and fdesign, through motif-on-qt-env
+override_dh_auto_build:
+	eval "$$(motif-on-qt-env)" && cd src && make final CC="$${CC:-cc}" STDCFLAGS="-c $$CFLAGS $$CPPFLAGS -DMAXCMDLINE=1024" STDLFLAGS="$$LDFLAGS"
+
+override_dh_auto_test:
+	printf "Dec 23 09:00:00 host test: started\n" > test.log && QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=1500 ./src/xwatch -colorstring red:started test.log
+
+override_dh_auto_install:
+	install -Dm755 src/xwatch debian/xwatch-qtify/usr/bin/xwatch
+	install -Dm644 doc/xwatch.man debian/xwatch-qtify/usr/share/man/man1/xwatch.1
+	install -Dm644 debian/rgb.txt debian/xwatch-qtify/usr/share/xwatch/rgb.txt
+
+override_dh_auto_clean:
+	-$(MAKE) -C src clean

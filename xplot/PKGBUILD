@@ -1,0 +1,43 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+pkgname=xplot-qtify
+pkgver=1.19
+pkgrel=1
+pkgdesc="xplot, a simple data plotter, an XForms program built on Qt with Motif on Qt"
+arch=(x86_64 aarch64)
+url="https://packages.debian.org/sid/xplot"
+license=('GPL-2.0-or-later')
+depends=(qt6-base)
+makedepends=(motif-on-qt)
+provides=(xplot)
+conflicts=(xplot)
+# Debian's copy of the release (upstream is gone), and Debian's patches
+source=("https://deb.debian.org/debian/pool/main/x/xplot/xplot_1.19.orig.tar.gz"
+        "https://deb.debian.org/debian/pool/main/x/xplot/xplot_1.19-11.debian.tar.xz")
+sha256sums=('aded1c33dc8393c02d95d5fe4b5c7c7c8289a8c3aa74706af1a962b95518277d'
+            '7445b74d7130fe9472ffb6c3e9fe260c0f715981ad1440288acb543d71861df4')
+
+prepare() {
+  cd xplot-1.19
+  for p in $(grep -v '^#' "$srcdir/debian/patches/series"); do
+    patch -p1 -i "$srcdir/debian/patches/$p"
+  done
+}
+
+build() {
+  cd xplot-1.19
+  # Motif on Qt's -lforms, -lX11 and fdesign
+  eval "$(motif-on-qt-env)"
+  printf "CC='%s'\nCFLAGS='%s'\nLIBNAME=fli\nINSTALL1=\nINSTALL2=\n" "${CC:-cc}" "-c -I.. -I. $CPPFLAGS $CFLAGS" > libfli/lib/cbuild.def && make -C src xplot CC="${CC:-cc}" PREFIX=/usr
+}
+
+check() {
+  cd xplot-1.19
+  printf "0 0\n1 1\n2 4\n3 9\n" | QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=1500 ./src/xplot
+}
+
+package() {
+  cd xplot-1.19
+  install -Dm755 src/xplot "$pkgdir"/usr/bin/xplot
+  install -Dm644 src/xplot.1 "$pkgdir"/usr/share/man/man1/xplot.1
+  install -Dm644 xplot.help "$pkgdir"/usr/share/xplot/xplot.help
+}

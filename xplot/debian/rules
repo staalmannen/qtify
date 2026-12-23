@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+%:
+	dh $@
+
+# Motif on Qt's -lforms, -lX11 and fdesign, through motif-on-qt-env
+override_dh_auto_build:
+	eval "$$(motif-on-qt-env)" && printf "CC='%s'\nCFLAGS='%s'\nLIBNAME=fli\nINSTALL1=\nINSTALL2=\n" "$${CC:-cc}" "-c -I.. -I. $$CPPFLAGS $$CFLAGS" > libfli/lib/cbuild.def && make -C src xplot CC="$${CC:-cc}" PREFIX=/usr
+
+override_dh_auto_test:
+	printf "0 0\n1 1\n2 4\n3 9\n" | QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=1500 ./src/xplot
+
+override_dh_auto_install:
+	install -Dm755 src/xplot debian/xplot-qtify/usr/bin/xplot
+	install -Dm644 src/xplot.1 debian/xplot-qtify/usr/share/man/man1/xplot.1
+	install -Dm644 xplot.help debian/xplot-qtify/usr/share/xplot/xplot.help
+
+override_dh_auto_clean:
+	-$(MAKE) -C src clean

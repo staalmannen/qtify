@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+%:
+	dh $@
+
+# Motif on Qt's -lforms, -lX11 and fdesign, through motif-on-qt-env
+override_dh_auto_build:
+	eval "$$(motif-on-qt-env)" && make CC="$${CC:-cc}" FORMSINCL= FORMSLIB=-lforms COPTS="$$CPPFLAGS $$CFLAGS" LDFLAGS="$$LDFLAGS"
+
+override_dh_auto_test:
+	QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=10000 MOTIFQT_SCRIPT="wait 500; click Quit" ./kali
+
+override_dh_auto_install:
+	install -Dm755 kali debian/kali-qtify/usr/bin/kali
+	install -Dm755 kaliprint debian/kali-qtify/usr/bin/kaliprint
+	install -Dm644 debian/kali.1 debian/kali-qtify/usr/share/man/man1/kali.1
+	ln -s kali.1 debian/kali-qtify/usr/share/man/man1/kaliprint.1
+
+override_dh_auto_clean:
+	-$(MAKE) -C . clean

@@ -1,0 +1,3 @@
+0_xcolmix-compilation-fixes
+gcc-14.patch
+no-DISPLAY-segfault

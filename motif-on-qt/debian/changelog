@@ -1,3 +1,10 @@
+motif-on-qt (0.1+git202612231012.b68e39d-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/motif-on-qt at b68e39d
+    (the genuine XForms 1.2.4 library and its form designer, fdesign).
+
+ -- staalmannen <staal1978@gmail.com>  Wed, 23 Dec 2026 10:12:00 +0000
+
 motif-on-qt (0.1+git202611251844.5704888-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/motif-on-qt at 5704888

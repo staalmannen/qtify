@@ -1,0 +1,40 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: xplot
+Source: ftp://ftp.icce.rug.nl/pub/unix/xplot-1.19.tar.gz
+        No longer available since abandoned upstream
+
+Files: *
+Copyright: 1995  Karel Kubat <karel@icce.rug.nl>
+License: GPL-2+
+
+Files: debian/*
+Copyright: 1999 Peter S Galbraith <psg@debian.org>
+License: GPL-2+
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the
+ Free Software Foundation; either version 2 of the License, or (at your
+ option) any later version.
+ .
+ You may link this software with XForms (Copyright (C) by T.C. Zhao and
+ Mark Overmars) and distribute the resulting binary, under the
+ restrictions in clause 3 of the GPL, even though the resulting binary is
+ not, as a whole, covered by the GPL. (You still need a separate license
+ to do so from the owner(s) of the copyright for XForms, however).  If a
+ derivative no longer requires XForms, you may use the unsupplemented GPL
+ as its license by deleting this paragraph and therefore removing this
+ exemption for XForms.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems you can find a copy of the GNU General Public License
+ version 2 at /usr/share/common-licenses/GPL-2.
+
+Files: debian/control debian/rules debian/changelog debian/qtify-source
+Copyright: 2026 qtify contributors
+License: CC0-1.0
+ On Debian systems the full text is in /usr/share/common-licenses/CC0-1.0.

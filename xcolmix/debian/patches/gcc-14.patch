@@ -1,0 +1,10 @@
+--- a/src/xcolmix.h
++++ b/src/xcolmix.h
+@@ -29,6 +29,7 @@
+ #include <forms.h>
+ #include <malloc.h>
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <unistd.h> 
+ #include "design.h"
+ 

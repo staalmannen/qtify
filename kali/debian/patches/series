@@ -1,0 +1,13 @@
+forms-arguments.patch
+help.patch
+include-malloc.patch
+namespace-pollution.patch
+lines-segfault.patch
+exit-codes.patch
+fix-prototypes.patch
+ldflags.patch
+arg-parse-crash.patch
+print-symtab-bounds.patch
+huge.patch
+add-missing-prototypes.patch
+c23-function-declarations.patch

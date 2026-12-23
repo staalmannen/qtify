@@ -1,0 +1,59 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Mancala
+Upstream-Contact:
+ Sverre H. Huseby <shh@thathost.com>
+ Glenn Terje Lines <glennli@simula.no>
+Source: https://shh.thathost.com/pub-unix/#Mancala
+Comment:
+ Upstream ships no explicit copyright notices.  The years given below are
+ derived from the RCS Id keywords in the source files, from the upstream
+ ChangeLog, and from the Debian changelog.  The copying policy is declared
+ as the Artistic License in mancala-1.0.3.lsm, while README carries an
+ additional, more permissive notice; both are recorded below.
+
+Files: *
+Copyright: 1995-2013, Sverre H. Huseby <shh@thathost.com>
+License: Artistic
+Comment:
+ The README file states:
+ .
+   Feel free to do what you want with this software, but please drop any
+   of us a mail if you use it (or if you don't use it, for some reason).
+   If you make any changes to the code before passing it further, you
+   must include a file identifying what changes you made.  Please leave
+   our names where you find'em.  Fame and fortune, you know...
+
+Files: minimax.c minimax.h
+Copyright: 1995-2013, Sverre H. Huseby <shh@thathost.com>
+           1995, Glenn Terje Lines <glennli@simula.no>
+License: Artistic
+
+Files: mancala.6 mancala-text
+Copyright: 2000-2001, Andrew Gray <ajpg@debian.org>
+License: permissive
+ This manual page was written by Andrew Gray <ajpg@debian.org> for the
+ Debian GNU/Linux system (but may be used by others).
+Comment:
+ mancala-text carries no separate license statement; it is assumed to be
+ covered by the same terms as the manual page.
+
+Files: debian/*
+Copyright: 1999-2003, Andrew Gray <ajpg@debian.org>
+           2006-2013, Paul Wise <pabs@debian.org>
+           2024-2026, Alexandre Detiste <tchet@debian.org>
+License: Artistic
+Comment:
+ Earlier revisions of this file declared no separate license for the
+ Debian packaging, so it is distributed under the same terms as the
+ upstream work.
+
+License: Artistic
+ The Artistic License, version 1.0.
+ .
+ On Debian systems, the complete text of the Artistic License can be
+ found in "/usr/share/common-licenses/Artistic".
+
+Files: debian/control debian/rules debian/changelog debian/qtify-source
+Copyright: 2026 qtify contributors
+License: CC0-1.0
+ On Debian systems the full text is in /usr/share/common-licenses/CC0-1.0.
