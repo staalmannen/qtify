@@ -9,7 +9,8 @@ Build-Depends: debhelper-compat (= 13),
                libglib2.0-dev,
                libcairo2-dev,
                libpango1.0-dev,
-               libatk1.0-dev
+               libatk1.0-dev,
+               gobject-introspection
 Standards-Version: 4.6.2
 Homepage: https://github.com/staalmannen/gtk-made-qt
 Rules-Requires-Root: no
@@ -24,7 +25,8 @@ Description: GTK 1.2/2/3/4 C API on Qt 6 - shared library
  .
  This package has the shared library, used by programs whose plugins call
  GTK themselves (XMMS, for example). Most programs link the static library
- from gtk-made-qt-dev and do not need it.
+ from gtk-made-qt-dev and do not need it. It comes with GObject
+ introspection typelibs for it, for programs with PyGObject plug-ins.
 
 Package: gtk-made-qt-dev
 Section: libdevel

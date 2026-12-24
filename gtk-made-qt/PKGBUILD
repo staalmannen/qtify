@@ -8,7 +8,8 @@ url="https://github.com/staalmannen/gtk-made-qt"
 license=(LGPL-2.1-or-later)
 # at-spi2-core has ATK: libgailutil and gail.pc are built with it
 depends=(qt6-base glib2 cairo pango at-spi2-core)
-makedepends=(cmake git)
+# gobject-introspection: g-ir-compiler makes the typelibs (PyGObject plug-ins)
+makedepends=(cmake git gobject-introspection)
 provides=(gtk-made-qt)
 conflicts=(gtk-made-qt)
 options=(staticlibs !lto)

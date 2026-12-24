@@ -1,9 +1,9 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=gtk-made-qt
-pkgver=0.2.0_git202612230506
+pkgver=0.2.0_git202612241931
 pkgrel=0
-_commit=c8949760394659fce5fc7feec609c28f3b5b9050
+_commit=6a3600bcdcbccbc300b804d1bce568ed5a40d00f
 pkgdesc="The GTK 1.2/2/3/4 C API on Qt 6: build GTK programs that run without GTK"
 url="https://github.com/staalmannen/gtk-made-qt"
 arch="all"
@@ -11,7 +11,8 @@ license="LGPL-2.1-or-later"
 # libucontext: musl has no swapcontext (gdk_threads_enter moves GTK calls to the GUI thread with it)
 # at-spi2-core-dev has ATK: libgailutil and gail.pc are built with it
 depends_dev="qt6-qtbase-dev glib-dev cairo-dev pango-dev pkgconf libucontext-dev at-spi2-core-dev"
-makedepends="cmake samurai $depends_dev"
+# gobject-introspection-dev: g-ir-compiler makes the typelibs (PyGObject plug-ins)
+makedepends="cmake samurai gobject-introspection-dev $depends_dev"
 subpackages="$pkgname-dev"
 source="$pkgname-$_commit.tar.gz::https://github.com/staalmannen/gtk-made-qt/archive/$_commit.tar.gz"
 builddir="$srcdir/$pkgname-$_commit"
@@ -37,10 +38,10 @@ package() {
 dev() {
 	# the static library, linker scripts, pkg-config files and gtk-config
 	# (first: default_dev would take the .a files out of the directory)
-	amove usr/lib/gtk-made-qt usr/bin/gtk-made-qt-env
+	amove usr/lib/gtk-made-qt usr/bin/gtk-made-qt-env usr/share/gtk-made-qt
 	default_dev
 }
 
 sha512sums="
-d646b3441b8936c7f9d0ef1cbad4924314efecd1153e0e44cae17aac946d4b90d58b185156263852262d4819f74bdee4f11f092e36a94dca6cd9567702212300  gtk-made-qt-c8949760394659fce5fc7feec609c28f3b5b9050.tar.gz
+f347797ed7337153734606094d0cd2c226139965c34551b1bc86f0fd76c41b121cd756e6d83149d6df8022cc9671a56dc42d5775e4ca22f9fc5262048027864b  gtk-made-qt-6a3600bcdcbccbc300b804d1bce568ed5a40d00f.tar.gz
 "

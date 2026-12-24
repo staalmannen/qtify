@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch gtk-made-qt.spec
-%global commit c8949760394659fce5fc7feec609c28f3b5b9050
+%global commit 6a3600bcdcbccbc300b804d1bce568ed5a40d00f
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612230506
+%global snapdate 202612241931
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -28,6 +28,8 @@ BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(pangocairo)
 # libgailutil and gail.pc are built with ATK
 BuildRequires:  pkgconfig(atk)
+# g-ir-compiler makes the typelibs (PyGObject plug-ins)
+BuildRequires:  gobject-introspection-devel
 
 %description
 GTK made Qt implements the GTK C API on Qt, so GTK programs compile
@@ -75,6 +77,7 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %files
 %license COPYING
 %{_libdir}/libgtk-made-qt.so.0*
+%{_libdir}/gtk-made-qt-girepository-1.0/
 
 %files devel
 %doc README.md
@@ -82,8 +85,12 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %{_includedir}/gtk-made-qt/
 %{_libdir}/gtk-made-qt/
 %{_libdir}/pkgconfig/*.pc
+%{_datadir}/gtk-made-qt/
 
 %changelog
+* Thu Dec 24 2026 staalmannen <staal1978@gmail.com> - 0.2.0+git202612241931.6a3600b-1
+- Snapshot of gtk-made-qt at 6a3600b (GIMP 3: GObject introspection typelibs for PyGObject plug-ins, recent chooser, toggle/radio actions, GTK's vfunc types (GCC 15))
+
 * Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.2.0+git202612230506.c894976-1
 - Snapshot of gtk-made-qt at c894976 (Mousepad: menus from GMenuModel as GtkMenuItems, GtkSourceView support, GTK 3 box expansion, file filters by mime type, print dialog tabs, detachable notebook tabs)
 

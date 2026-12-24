@@ -1,0 +1,5 @@
+gimp-qtify (3.2.8-1) unstable; urgency=medium
+
+  * KIMP: GIMP 3.2.8 built against GTK made Qt.
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 24 Dec 2026 12:00:00 +0000

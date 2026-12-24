@@ -1,0 +1,4 @@
+# Upstream source for tools/build-deb.sh: Debian's copy of the GIMP 3.2.8
+# release (the same file as download.gimp.org's gimp-3.2.8.tar.xz)
+SOURCE_URL=https://deb.debian.org/debian/pool/main/g/gimp/gimp_3.2.8.orig.tar.xz
+SOURCE_SHA256=16a2696cadc9e03a2ef97ccb895e062f654cb2b8211fb57074db85f26646c847

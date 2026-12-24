@@ -1,3 +1,11 @@
+gtk-made-qt (0.2.0+git202612241931.6a3600b-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/gtk-made-qt at 6a3600b (GIMP
+    3: GObject introspection typelibs for PyGObject plug-ins, recent
+    chooser, toggle/radio actions, GTK's vfunc types (GCC 15)).
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 24 Dec 2026 19:31:43 +0000
+
 gtk-made-qt (0.2.0+git202612230506.c894976-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/gtk-made-qt at c894976
