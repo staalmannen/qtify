@@ -1,7 +1,7 @@
 pkgname = "gtk-made-qt"
-pkgver = "0.2.0_git202612241931"
+pkgver = "0.2.0_git202612242132"
 pkgrel = 0
-_commit = "6a3600bcdcbccbc300b804d1bce568ed5a40d00f"
+_commit = "5763619ce4f40e8d548ecf4ebeac1b4c54d81857"
 build_style = "cmake"
 configure_args = ["-DGTKQT_BUILD_EXAMPLES=OFF", "-DGTKQT_BUILD_TESTS=OFF"]
 # gobject-introspection: g-ir-compiler makes the typelibs (PyGObject plug-ins)
@@ -20,7 +20,7 @@ pkgdesc = "GTK 1.2/2/3/4 C API on Qt 6"
 license = "LGPL-2.1-or-later"
 url = "https://github.com/staalmannen/gtk-made-qt"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "ea561d930cadb5c6e9efefbd4a55c32c6be4ea01fef63bf4a60b963a6554c1c7"
+sha256 = "dfc4f773949cf5c65af8e134b139a2e76e6ec6938b63a15b8df5eaada830d19e"
 # the static archive must not hold LTO bitcode; the tests need the examples
 options = ["!lto", "!check"]
 

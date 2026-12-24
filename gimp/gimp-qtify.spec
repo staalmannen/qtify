@@ -17,6 +17,7 @@ Source1:        gexiv2-0.16.patch
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  meson
+BuildRequires:  perl
 BuildRequires:  ninja-build
 BuildRequires:  gettext
 BuildRequires:  pkgconfig
@@ -68,6 +69,8 @@ BuildRequires:  libmng-devel
 BuildRequires:  libwmf-devel
 BuildRequires:  cfitsio-devel
 # the Python plug-ins import GTK 3, GIMP, GEGL ... through PyGObject
+# GIMP's icons are SVG: Qt's SVG image plugin
+Requires:       qt6-qtsvg
 Requires:       python3-gobject
 Requires:       python3-cairo
 Requires:       glib-networking
@@ -122,12 +125,13 @@ chmod 755 %{buildroot}%{_bindir}/gimp-3.2
 %check
 # upstream's tests need X and mutter; instead GIMP is started headless from
 # a temporary install, on a fresh profile, until the welcome dialog and the
-# main window are up
+# main window are up (babl and GEGL would look for their modules next to
+# that install's program: they are pointed at the system's)
 root=$PWD/check-root home=$PWD/check-home
 rm -rf "$root" "$home"
 DESTDIR="$root" meson install -C build --no-rebuild --quiet
 mkdir -p "$home"
-env LD_LIBRARY_PATH="$root%{_libdir}" \
+env LD_LIBRARY_PATH="$root%{_libdir}" BABL_PATH=%{_libdir}/babl-0.1 GEGL_PATH=%{_libdir}/gegl-0.4 \
   GI_TYPELIB_PATH="%{_libdir}/gtk-made-qt-girepository-1.0:$root%{_libdir}/girepository-1.0" \
   GIMP3_DATADIR="$root%{_datadir}/gimp/3.0" GIMP3_SYSCONFDIR="$root%{_sysconfdir}/gimp/3.0" \
   GIMP3_PLUGINDIR="$root%{_libdir}/gimp/3.0" \

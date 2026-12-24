@@ -10,7 +10,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
-| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot c894976 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
+| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 5763619 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
 | [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 0b24d22 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
 | [leafpad](leafpad) (GTK 2) | 0.8.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `leafpad-qtify.spec` | `debian/` |
@@ -24,6 +24,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | [xournal](xournal) (GTK 2) | 0.4.8.2016 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xournal-qtify.spec` | `debian/` |
 | [transmission](transmission) (GTK 3) | 3.00 | `PKGBUILD` | `APKBUILD` | `chimera/` | `transmission-gtk-qtify.spec` | `debian/` |
 | [mousepad](mousepad) (GTK 3) | 0.5.10 | `PKGBUILD` | `APKBUILD` | `chimera/` | `mousepad-qtify.spec` | `debian/` |
+| [gimp](gimp) (GTK 3, "KIMP") | 3.2.8 | `PKGBUILD` | `APKBUILD` | `chimera/` | `gimp-qtify.spec` | `debian/` |
 | [xcolmix](xcolmix) (XForms) | 1.07 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xcolmix-qtify.spec` | `debian/` |
 | [mancala](mancala) (XForms) | 1.0.3 | `PKGBUILD` | `APKBUILD` | `chimera/` | `mancala-qtify.spec` | `debian/` |
 | [xwatch](xwatch) (XForms) | 2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xwatch-qtify.spec` | `debian/` |
@@ -95,6 +96,15 @@ static library and the `gtk-made-qt-env` / `motif-on-qt-env` build wrappers.
   found XView needing `va_copy`, `sigisemptyset`, POSIX regex, `getwd`,
   `sys_errlist` and no fortify (it declares C library functions itself),
   and an error message printed into itself; all fixed in motif-on-qt.
+- **KIMP** (GIMP 3.2.8, its plug-ins and Python plug-ins on GTK made Qt):
+  built with every recipe here (.deb on Ubuntu 26.04, RPM and the
+  PKGBUILD's functions in the same system, abuild in Alpine 3.25, cbuild
+  with cports of 2026-12-24), installed on Ubuntu, Alpine and Chimera and
+  run headless there: a new image, then the Python Fog filter from the
+  action search. Needs Ubuntu 26.04 / Debian forky or newer (babl, GEGL).
+  The builds found GCC 15 rejecting GTK 3 class members declared with
+  other types, and test variables reaching GIMP's plug-ins; both fixed in
+  gtk-made-qt. See gimp/README.md.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23

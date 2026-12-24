@@ -36,13 +36,15 @@ override_dh_auto_build:
 
 # upstream's tests need X and mutter; instead GIMP is started headless from
 # a temporary install, on a fresh profile, until the welcome dialog and
-# the main window are up
+# the main window are up (babl and GEGL would look for their modules next
+# to that install's program: they are pointed at the system's)
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	rm -rf $(CHECK) debian/check-home
 	DESTDIR=$(CHECK) meson install -C obj-$(DEB_HOST_GNU_TYPE) --no-rebuild --quiet
 	mkdir -p debian/check-home
 	env LD_LIBRARY_PATH=$(CHECK)/usr/lib/$(DEB_HOST_MULTIARCH) \
+		BABL_PATH=/usr/lib/$(DEB_HOST_MULTIARCH)/babl-0.1 GEGL_PATH=/usr/lib/$(DEB_HOST_MULTIARCH)/gegl-0.4 \
 		GI_TYPELIB_PATH=$(GMQ_TYPELIBS):$(CHECK)/usr/lib/$(DEB_HOST_MULTIARCH)/girepository-1.0 \
 		GIMP3_DATADIR=$(CHECK)/usr/share/gimp/3.0 GIMP3_SYSCONFDIR=$(CHECK)/etc/gimp/3.0 \
 		GIMP3_PLUGINDIR=$(CHECK)/usr/lib/$(DEB_HOST_MULTIARCH)/gimp/3.0 \

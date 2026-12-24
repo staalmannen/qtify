@@ -6,6 +6,7 @@ configure_args = [
     "-Dcheck-update=no",
     "-Dbug-report-url=https://github.com/staalmannen/qtify/issues",
     "-Dlibbacktrace=false",
+    "-Ddefault_library=shared",
     "-Dappdata-test=disabled",
     "-Dheadless-tests=disabled",
     "-Dgi-docgen=disabled",
@@ -18,6 +19,7 @@ hostmakedepends = [
     "flex",
     "gettext-devel",
     "glib-devel",
+    "glib-networking",
     "gobject-introspection",
     "iso-codes",
     "libxslt-progs",
@@ -67,13 +69,21 @@ makedepends = [
     "zlib-ng-compat-devel",
 ]
 # Python plug-ins: PyGObject; GIMP checks for glib-networking
-depends = ["glib-networking", "iso-codes", "mypaint-brushes", "python-gobject"]
+depends = [
+    "glib-networking",
+    "iso-codes",
+    "mypaint-brushes",
+    "python-gobject",
+    "qt6-qtsvg",
+]
 provides = ["gimp=3.2.8"]
 pkgdesc = "KIMP: GIMP 3, the GNU Image Manipulation Program, on Qt"
 license = "GPL-3.0-or-later AND LGPL-3.0-or-later"
 url = "https://www.gimp.org"
 # Debian's copy of the release (the same file as download.gimp.org's)
-source = f"https://deb.debian.org/debian/pool/main/g/gimp/gimp_{pkgver}.orig.tar.xz"
+source = (
+    f"https://deb.debian.org/debian/pool/main/g/gimp/gimp_{pkgver}.orig.tar.xz"
+)
 sha256 = "16a2696cadc9e03a2ef97ccb895e062f654cb2b8211fb57074db85f26646c847"
 # --shared, as gtk-made-qt-env sets it: GIMP's plug-ins are programs of
 # their own that call GTK, and libgimpui links it; GObject introspection
@@ -86,12 +96,13 @@ env = {
 }
 # Chimera's own GIMP: it crashes with integer overflow traps
 hardening = ["!int"]
-options = ["!lto"]
+options = ["etcfiles", "!lto"]
 
 
 # upstream's tests need X and mutter; instead GIMP is started headless from
 # a temporary install, on a fresh profile, until the welcome dialog and the
-# main window are up
+# main window are up (babl and GEGL would look for their modules next to
+# that install's program: they are pointed at the system's)
 def check(self):
     root = self.chroot_cwd / "check-root"
     home = self.chroot_cwd / "check-home"
@@ -114,6 +125,8 @@ def check(self):
         "--no-fonts",
         env={
             "LD_LIBRARY_PATH": str(root / "usr/lib"),
+            "BABL_PATH": "/usr/lib/babl-0.1",
+            "GEGL_PATH": "/usr/lib/gegl-0.4",
             "GI_TYPELIB_PATH": f"/usr/lib/gtk-made-qt-girepository-1.0:{root}/usr/lib/girepository-1.0",
             "GIMP3_DATADIR": str(root / "usr/share/gimp/3.0"),
             "GIMP3_SYSCONFDIR": str(root / "etc/gimp/3.0"),
@@ -141,5 +154,7 @@ def post_install(self):
         self.uninstall(f"usr/bin/{f.name}")
     for f in (self.destdir / "usr/share/man/man1").glob("gimptool*"):
         self.uninstall(f"usr/share/man/man1/{f.name}")
-    self.rename("usr/bin/gimp-3.2", "usr/lib/gimp-qtify/gimp-3.2", relative=False)
+    self.rename(
+        "usr/bin/gimp-3.2", "usr/lib/gimp-qtify/gimp-3.2", relative=False
+    )
     self.install_file(self.files_path / "gimp-3.2", "usr/bin", mode=0o755)

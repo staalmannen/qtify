@@ -8,8 +8,8 @@ url="https://www.gimp.org/"
 arch="all"
 license="GPL-3.0-or-later AND LGPL-3.0-or-later"
 # Python plug-ins: PyGObject with cairo; GIMP checks for glib-networking
-depends="py3-gobject3 py3-cairo glib-networking iso-codes mypaint-brushes2"
-makedepends="gtk-made-qt-dev meson samurai gettext-dev glib-dev gobject-introspection-dev
+depends="qt6-qtsvg py3-gobject3 py3-cairo glib-networking iso-codes mypaint-brushes2"
+makedepends="gtk-made-qt-dev meson samurai perl gettext-dev glib-dev gobject-introspection-dev
 	libxslt shared-mime-info appstream-dev babl-dev gegl-dev gexiv2-dev exiv2-dev
 	lcms2-dev libmypaint-dev mypaint-brushes2-dev json-glib-dev poppler-dev poppler-data
 	librsvg-dev libheif-dev libjxl-dev libwebp-dev tiff-dev libjpeg-turbo-dev
@@ -19,7 +19,7 @@ makedepends="gtk-made-qt-dev meson samurai gettext-dev glib-dev gobject-introspe
 	xz-dev bzip2-dev zlib-dev py3-gobject3 py3-cairo glib-networking iso-codes"
 provides="gimp=$pkgver-r$pkgrel"
 replaces="gimp"
-subpackages="$pkgname-lang"
+subpackages="$pkgname-doc $pkgname-lang"
 # Debian's copy of the release (the same file as download.gimp.org's);
 # GIMP's own fix for gexiv2 0.16
 source="https://deb.debian.org/debian/pool/main/g/gimp/gimp_$pkgver.orig.tar.xz
@@ -47,12 +47,14 @@ build() {
 check() {
 	# upstream's tests need X and mutter; instead GIMP is started headless
 	# from a temporary install, on a fresh profile, until the welcome
-	# dialog and the main window are up
+	# dialog and the main window are up (babl and GEGL would look for
+	# their modules next to that install's program: they are pointed at
+	# the system's)
 	local root="$srcdir/check-root" home="$srcdir/check-home"
 	rm -rf "$root" "$home"
 	DESTDIR="$root" meson install -C output --no-rebuild --quiet
 	mkdir -p "$home"
-	env LD_LIBRARY_PATH="$root/usr/lib" \
+	env LD_LIBRARY_PATH="$root/usr/lib" BABL_PATH=/usr/lib/babl-0.1 GEGL_PATH=/usr/lib/gegl-0.4 \
 		GI_TYPELIB_PATH="/usr/lib/gtk-made-qt-girepository-1.0:$root/usr/lib/girepository-1.0" \
 		GIMP3_DATADIR="$root/usr/share/gimp/3.0" GIMP3_SYSCONFDIR="$root/etc/gimp/3.0" \
 		GIMP3_PLUGINDIR="$root/usr/lib/gimp/3.0" \

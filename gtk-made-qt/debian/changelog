@@ -1,3 +1,11 @@
+gtk-made-qt (0.2.0+git202612242132.5763619-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/gtk-made-qt at 5763619 (test
+    variables (GTKQT_SCRIPT ...) are not passed on to programs it starts,
+    such as GIMP's plug-ins).
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 24 Dec 2026 21:32:46 +0000
+
 gtk-made-qt (0.2.0+git202612241931.6a3600b-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/gtk-made-qt at 6a3600b (GIMP

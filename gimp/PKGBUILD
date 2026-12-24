@@ -6,12 +6,12 @@ pkgdesc="KIMP: GIMP 3, the GNU Image Manipulation Program, built on Qt with GTK 
 arch=(x86_64 aarch64)
 url="https://www.gimp.org/"
 license=(GPL-3.0-or-later LGPL-3.0-or-later)
-depends=(qt6-base glib2 glib-networking cairo pango harfbuzz fontconfig freetype2 babl gegl gexiv2 lcms2
+depends=(qt6-base qt6-svg glib2 glib-networking cairo pango harfbuzz fontconfig freetype2 babl gegl gexiv2 lcms2
          libmypaint mypaint-brushes json-glib poppler-glib poppler-data librsvg libheif
          libjxl libwebp libtiff libpng libjpeg-turbo openjpeg2 openexr libmng libwmf aalib
          ghostscript cfitsio libarchive alsa-lib libgudev libxmu libxpm libxcursor appstream
          iso-codes python python-gobject python-cairo at-spi2-core)
-makedepends=(gtk-made-qt gobject-introspection meson ninja pkgconf libxslt shared-mime-info)
+makedepends=(gtk-made-qt gobject-introspection meson ninja pkgconf perl libxslt shared-mime-info)
 provides=(gimp)
 conflicts=(gimp)
 # Debian's copy of the release (the same file as download.gimp.org's);
@@ -41,12 +41,13 @@ build() {
 check() {
   # upstream's tests need X and mutter; instead GIMP is started headless
   # from a temporary install, on a fresh profile, until the welcome dialog
-  # and the main window are up
+  # and the main window are up (babl and GEGL would look for their modules
+  # next to that install's program: they are pointed at the system's)
   local root="$srcdir/check-root" home="$srcdir/check-home"
   rm -rf "$root" "$home"
   DESTDIR="$root" meson install -C build --no-rebuild --quiet
   mkdir -p "$home"
-  env LD_LIBRARY_PATH="$root/usr/lib" \
+  env LD_LIBRARY_PATH="$root/usr/lib" BABL_PATH=/usr/lib/babl-0.1 GEGL_PATH=/usr/lib/gegl-0.4 \
     GI_TYPELIB_PATH="/usr/lib/gtk-made-qt-girepository-1.0:$root/usr/lib/girepository-1.0" \
     GIMP3_DATADIR="$root/usr/share/gimp/3.0" GIMP3_SYSCONFDIR="$root/etc/gimp/3.0" \
     GIMP3_PLUGINDIR="$root/usr/lib/gimp/3.0" \
