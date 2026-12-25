@@ -1,0 +1,104 @@
+Source: gimp-qtify
+Section: graphics
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               gtk-made-qt-dev (>= 0.2.0+git202612241931),
+               meson,
+               ninja-build,
+               pkgconf | pkg-config,
+               appstream,
+               gettext,
+               glib-networking,
+               iso-codes,
+               shared-mime-info,
+               xsltproc,
+               libxml2-utils,
+               locales-all,
+               gobject-introspection (>= 1.80),
+               libgirepository1.0-dev,
+               gir1.2-glib-2.0-dev,
+               gir1.2-freedesktop-dev,
+               gir1.2-babl-0.1-dev,
+               gir1.2-gegl-0.4-dev,
+               gir1.2-pango-1.0-dev,
+               gir1.2-atk-1.0-dev,
+               qt6-svg-plugins,
+         python3,
+               python3-gi,
+               python3-gi-cairo,
+               gegl (>= 1:0.4.66),
+               libbabl-dev (>= 1:0.1.118),
+               libgegl-dev (>= 1:0.4.66),
+               libgexiv2-dev (>= 0.14),
+               libexiv2-dev,
+               libappstream-dev,
+               libarchive-dev,
+               libasound2-dev [linux-any],
+               libatk1.0-dev,
+               libbz2-dev,
+               libcairo2-dev,
+               libcfitsio-dev,
+               libfontconfig-dev,
+               libfreetype-dev,
+               libgs-dev,
+               libgudev-1.0-dev [linux-any],
+               libharfbuzz-dev,
+               libheif-dev,
+               libjpeg-dev,
+               libjson-glib-dev,
+               libjxl-dev,
+               liblcms2-dev,
+               liblzma-dev,
+               libmng-dev,
+               libmypaint-dev,
+               libopenexr-dev,
+               libopenjp2-7-dev,
+               libpango1.0-dev,
+               libpng-dev,
+               libpoppler-glib-dev,
+               libqoi-dev,
+               librsvg2-dev,
+               libtiff-dev,
+               libwebp-dev,
+               libwmf-dev,
+               libaa1-dev,
+               libx11-dev,
+               libxcursor-dev,
+               libxmu-dev,
+               libxpm-dev,
+               mypaint-brushes,
+               poppler-data,
+               zlib1g-dev
+Standards-Version: 4.6.2
+Homepage: https://www.gimp.org/
+Rules-Requires-Root: no
+
+Package: gimp-qtify
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+         python3,
+         python3-gi,
+         python3-gi-cairo,
+         gir1.2-glib-2.0,
+         gir1.2-freedesktop,
+         gir1.2-pango-1.0,
+         gir1.2-atk-1.0,
+         gir1.2-babl-0.1,
+         gir1.2-gegl-0.4,
+         gir1.2-gexiv2-0.10 | gir1.2-gexiv2-0.16,
+         glib-networking,
+         librsvg2-common,
+         mypaint-brushes,
+         iso-codes,
+         xdg-utils
+Recommends: ghostscript
+Provides: gimp
+Conflicts: gimp, gimp-data, libgimp-3.0-0, libgimp-3.0-bin, libgimp-3.0-dev, gir1.2-gimp-3.0
+Replaces: gimp, gimp-data, libgimp-3.0-0, libgimp-3.0-bin, libgimp-3.0-dev, gir1.2-gimp-3.0
+Description: KIMP: GIMP 3, the GNU Image Manipulation Program, built on Qt
+ GIMP is an advanced picture editor. This package builds its unmodified
+ GTK 3 source against GTK made Qt: GIMP runs as a Qt application, without
+ GTK. Its libraries, plug-ins (Python ones included) and data come with
+ it, in place of Debian's gimp, gimp-data and libgimp-3.0-0.

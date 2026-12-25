@@ -1,0 +1,91 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+# qtify: https://github.com/staalmannen/qtify
+pkgname=gimp-qtify
+pkgver=3.2.8
+pkgrel=0
+pkgdesc="KIMP: GIMP 3, the GNU Image Manipulation Program, built on Qt with GTK made Qt"
+url="https://www.gimp.org/"
+arch="all"
+license="GPL-3.0-or-later AND LGPL-3.0-or-later"
+# Python plug-ins: PyGObject with cairo; GIMP checks for glib-networking
+depends="qt6-qtsvg py3-gobject3 py3-cairo glib-networking iso-codes mypaint-brushes2"
+makedepends="gtk-made-qt-dev meson samurai perl gettext-dev glib-dev gobject-introspection-dev
+	libxslt shared-mime-info appstream-dev babl-dev gegl-dev gexiv2-dev exiv2-dev
+	lcms2-dev libmypaint-dev mypaint-brushes2-dev json-glib-dev poppler-dev poppler-data
+	librsvg-dev libheif-dev libjxl-dev libwebp-dev tiff-dev libjpeg-turbo-dev
+	libpng-dev openjpeg-dev openexr-dev libmng-dev libwmf-dev ghostscript-dev
+	cfitsio-dev libarchive-dev alsa-lib-dev libgudev-dev libxmu-dev libxpm-dev
+	libxcursor-dev harfbuzz-dev fontconfig-dev freetype-dev at-spi2-core-dev
+	xz-dev bzip2-dev zlib-dev py3-gobject3 py3-cairo glib-networking iso-codes"
+provides="gimp=$pkgver-r$pkgrel"
+replaces="gimp"
+subpackages="$pkgname-doc $pkgname-lang"
+# Debian's copy of the release (the same file as download.gimp.org's);
+# GIMP's own fix for gexiv2 0.16
+source="https://deb.debian.org/debian/pool/main/g/gimp/gimp_$pkgver.orig.tar.xz
+	gexiv2-0.16.patch"
+builddir="$srcdir/gimp-$pkgver"
+
+build() {
+	# --shared: GIMP's plug-ins are programs of their own that call GTK,
+	# and libgimpui links it; gtk-made-qt-env also points GObject
+	# introspection at GTK made Qt's GIR files for libgimpui's typelib
+	gtk-made-qt-env --shared abuild-meson \
+		-Db_lto=false \
+		-Dcheck-update=no \
+		-Dbug-report-url=https://github.com/staalmannen/qtify/issues \
+		-Dappdata-test=disabled \
+		-Dheadless-tests=disabled \
+		-Dgi-docgen=disabled \
+		-Djavascript=disabled \
+		-Dvala=disabled \
+		-Dlua=false \
+		. output
+	gtk-made-qt-env --shared meson compile -C output
+}
+
+check() {
+	# upstream's tests need X and mutter; instead GIMP is started headless
+	# from a temporary install, on a fresh profile, until the welcome
+	# dialog and the main window are up (babl and GEGL would look for
+	# their modules next to that install's program: they are pointed at
+	# the system's)
+	local root="$srcdir/check-root" home="$srcdir/check-home"
+	rm -rf "$root" "$home"
+	DESTDIR="$root" meson install -C output --no-rebuild --quiet
+	mkdir -p "$home"
+	env LD_LIBRARY_PATH="$root/usr/lib" BABL_PATH=/usr/lib/babl-0.1 GEGL_PATH=/usr/lib/gegl-0.4 \
+		GI_TYPELIB_PATH="/usr/lib/gtk-made-qt-girepository-1.0:$root/usr/lib/girepository-1.0" \
+		GIMP3_DATADIR="$root/usr/share/gimp/3.0" GIMP3_SYSCONFDIR="$root/etc/gimp/3.0" \
+		GIMP3_PLUGINDIR="$root/usr/lib/gimp/3.0" \
+		GIMP3_DIRECTORY="$home/cfg" XDG_CACHE_HOME="$home/cache" QT_QPA_PLATFORM=offscreen \
+		GTKQT_SCRIPT="wait 20000; shot $home/check.png; quit" \
+		"$root/usr/bin/gimp-3.2" --no-splash --no-fonts
+	test -s "$home/check-1.png"
+}
+
+package() {
+	DESTDIR="$pkgdir" meson install -C output --no-rebuild
+	# no headers, pkg-config files or gimptool: the development files
+	# would need GTK made Qt's headers to be of use
+	rm -rf "$pkgdir"/usr/include "$pkgdir"/usr/lib/pkgconfig "$pkgdir"/usr/share/gir-1.0
+	rm -f "$pkgdir"/usr/lib/*.so "$pkgdir"/usr/bin/gimptool* "$pkgdir"/usr/share/man/man1/gimptool*
+	# GIMP itself is started through a wrapper that puts GTK made Qt's
+	# typelibs first: its Python plug-ins import GTK 3 through them
+	install -d "$pkgdir"/usr/lib/gimp-qtify
+	mv "$pkgdir"/usr/bin/gimp-3.2 "$pkgdir"/usr/lib/gimp-qtify/gimp-3.2
+	cat > "$pkgdir"/usr/bin/gimp-3.2 <<-'SH'
+	#!/bin/sh
+	# KIMP: GIMP's Python plug-ins use GTK 3 through GObject introspection;
+	# GTK made Qt's typelibs come first, so they get the GTK GIMP runs on
+	GI_TYPELIB_PATH="/usr/lib/gtk-made-qt-girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+	export GI_TYPELIB_PATH
+	exec /usr/lib/gimp-qtify/gimp-3.2 "$@"
+	SH
+	chmod 755 "$pkgdir"/usr/bin/gimp-3.2
+}
+
+sha512sums="
+6efb9f7a996726ba8bfd39540865ec5c48706babba3e4b8d5531d72f71f6245c2e1679111773686512fdeff3c996d76aba5bc169810e8bff73c6f9a34dc5b066  gimp_3.2.8.orig.tar.xz
+ee89c04c78dc94a9ce5144ce6ca7917a277f5f3184b2afd6e2df56a435d04e29d75049ef9fcebfd42228b51ddd39d67709d9d584ad87993ece83e1f17a14218c  gexiv2-0.16.patch
+"

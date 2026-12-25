@@ -1,0 +1,79 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+pkgname=gimp-qtify
+pkgver=3.2.8
+pkgrel=1
+pkgdesc="KIMP: GIMP 3, the GNU Image Manipulation Program, built on Qt with GTK made Qt"
+arch=(x86_64 aarch64)
+url="https://www.gimp.org/"
+license=(GPL-3.0-or-later LGPL-3.0-or-later)
+depends=(qt6-base qt6-svg glib2 glib-networking cairo pango harfbuzz fontconfig freetype2 babl gegl gexiv2 lcms2
+         libmypaint mypaint-brushes json-glib poppler-glib poppler-data librsvg libheif
+         libjxl libwebp libtiff libpng libjpeg-turbo openjpeg2 openexr libmng libwmf aalib
+         ghostscript cfitsio libarchive alsa-lib libgudev libxmu libxpm libxcursor appstream
+         iso-codes python python-gobject python-cairo at-spi2-core)
+makedepends=(gtk-made-qt gobject-introspection meson ninja pkgconf perl libxslt shared-mime-info)
+provides=(gimp)
+conflicts=(gimp)
+# Debian's copy of the release (the same file as download.gimp.org's);
+# GIMP's own fix for gexiv2 0.16
+source=("https://deb.debian.org/debian/pool/main/g/gimp/gimp_${pkgver}.orig.tar.xz"
+        "gexiv2-0.16.patch")
+sha256sums=('16a2696cadc9e03a2ef97ccb895e062f654cb2b8211fb57074db85f26646c847'
+            '212b18306aea2f6c37565b7efd21bd9d06415f5148e1bfd086c94a2df956caeb')
+
+prepare() {
+  cd "gimp-${pkgver}"
+  patch -p1 < "$srcdir/gexiv2-0.16.patch"
+}
+
+build() {
+  # --shared: GIMP's plug-ins are programs of their own that call GTK, and
+  # libgimpui links it; gtk-made-qt-env also points GObject introspection
+  # at GTK made Qt's GIR files for libgimpui's typelib
+  gtk-made-qt-env --shared meson setup build "gimp-${pkgver}" --prefix=/usr --libexecdir=lib \
+    --buildtype=plain -Db_lto=false \
+    -Dcheck-update=no -Dbug-report-url=https://github.com/staalmannen/qtify/issues \
+    -Dappdata-test=disabled -Dheadless-tests=disabled -Dgi-docgen=disabled \
+    -Djavascript=disabled -Dvala=disabled -Dlua=false
+  gtk-made-qt-env --shared meson compile -C build
+}
+
+check() {
+  # upstream's tests need X and mutter; instead GIMP is started headless
+  # from a temporary install, on a fresh profile, until the welcome dialog
+  # and the main window are up (babl and GEGL would look for their modules
+  # next to that install's program: they are pointed at the system's)
+  local root="$srcdir/check-root" home="$srcdir/check-home"
+  rm -rf "$root" "$home"
+  DESTDIR="$root" meson install -C build --no-rebuild --quiet
+  mkdir -p "$home"
+  env LD_LIBRARY_PATH="$root/usr/lib" BABL_PATH=/usr/lib/babl-0.1 GEGL_PATH=/usr/lib/gegl-0.4 \
+    GI_TYPELIB_PATH="/usr/lib/gtk-made-qt-girepository-1.0:$root/usr/lib/girepository-1.0" \
+    GIMP3_DATADIR="$root/usr/share/gimp/3.0" GIMP3_SYSCONFDIR="$root/etc/gimp/3.0" \
+    GIMP3_PLUGINDIR="$root/usr/lib/gimp/3.0" \
+    GIMP3_DIRECTORY="$home/cfg" XDG_CACHE_HOME="$home/cache" QT_QPA_PLATFORM=offscreen \
+    GTKQT_SCRIPT="wait 20000; shot $home/check.png; quit" \
+    "$root/usr/bin/gimp-3.2" --no-splash --no-fonts
+  test -s "$home/check-1.png"
+}
+
+package() {
+  DESTDIR="$pkgdir" meson install -C build --no-rebuild
+  # no headers, pkg-config files or gimptool: the development files would
+  # need GTK made Qt's headers to be of use
+  rm -rf "$pkgdir"/usr/include "$pkgdir"/usr/lib/pkgconfig "$pkgdir"/usr/share/gir-1.0
+  rm -f "$pkgdir"/usr/lib/*.so "$pkgdir"/usr/bin/gimptool* "$pkgdir"/usr/share/man/man1/gimptool*
+  # GIMP itself is started through a wrapper that puts GTK made Qt's
+  # typelibs first: its Python plug-ins import GTK 3 through them
+  install -d "$pkgdir/usr/lib/gimp-qtify"
+  mv "$pkgdir/usr/bin/gimp-3.2" "$pkgdir/usr/lib/gimp-qtify/gimp-3.2"
+  cat > "$pkgdir/usr/bin/gimp-3.2" <<'SH'
+#!/bin/sh
+# KIMP: GIMP's Python plug-ins use GTK 3 through GObject introspection;
+# GTK made Qt's typelibs come first, so they get the GTK GIMP runs on
+GI_TYPELIB_PATH="/usr/lib/gtk-made-qt-girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+export GI_TYPELIB_PATH
+exec /usr/lib/gimp-qtify/gimp-3.2 "$@"
+SH
+  chmod 755 "$pkgdir/usr/bin/gimp-3.2"
+}

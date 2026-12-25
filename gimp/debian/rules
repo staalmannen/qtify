@@ -1,0 +1,77 @@
+#!/usr/bin/make -f
+# GIMP's own packaging turns LTO off (GNOME/gimp#9633)
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=-lto
+
+# debhelper only sets its flags when they are unset; gtk-made-qt-env puts
+# its own -L in front of these
+export LDFLAGS := $(shell dpkg-buildflags --get LDFLAGS)
+
+include /usr/share/dpkg/architecture.mk
+
+PKG = debian/gimp-qtify
+CHECK = $(CURDIR)/debian/check-root
+GMQ_TYPELIBS = /usr/lib/$(DEB_HOST_MULTIARCH)/gtk-made-qt-girepository-1.0
+
+%:
+	dh $@ --buildsystem=meson
+
+# --shared: GIMP's plug-ins are programs of their own that call GTK, and
+# libgimpui links it; gtk-made-qt-env also points GObject introspection
+# at GTK made Qt's GIR files for libgimpui's typelib
+override_dh_auto_configure:
+	gtk-made-qt-env --shared dh_auto_configure -- \
+		-Dcheck-update=no \
+		-Dbug-report-url=https://github.com/staalmannen/qtify/issues \
+		-Dappdata-test=disabled \
+		-Dheadless-tests=disabled \
+		-Dgi-docgen=disabled \
+		-Djavascript=disabled \
+		-Dvala=disabled \
+		-Dlua=false
+
+# tools/gen-languages needs a locale other than C (en_US.UTF-8, from
+# locales-all) to name the languages
+override_dh_auto_build:
+	gtk-made-qt-env --shared dh_auto_build
+
+# upstream's tests need X and mutter; instead GIMP is started headless from
+# a temporary install, on a fresh profile, until the welcome dialog and
+# the main window are up (babl and GEGL would look for their modules next
+# to that install's program: they are pointed at the system's)
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	rm -rf $(CHECK) debian/check-home
+	DESTDIR=$(CHECK) meson install -C obj-$(DEB_HOST_GNU_TYPE) --no-rebuild --quiet
+	mkdir -p debian/check-home
+	env LD_LIBRARY_PATH=$(CHECK)/usr/lib/$(DEB_HOST_MULTIARCH) \
+		BABL_PATH=/usr/lib/$(DEB_HOST_MULTIARCH)/babl-0.1 GEGL_PATH=/usr/lib/$(DEB_HOST_MULTIARCH)/gegl-0.4 \
+		GI_TYPELIB_PATH=$(GMQ_TYPELIBS):$(CHECK)/usr/lib/$(DEB_HOST_MULTIARCH)/girepository-1.0 \
+		GIMP3_DATADIR=$(CHECK)/usr/share/gimp/3.0 GIMP3_SYSCONFDIR=$(CHECK)/etc/gimp/3.0 \
+		GIMP3_PLUGINDIR=$(CHECK)/usr/lib/$(DEB_HOST_MULTIARCH)/gimp/3.0 \
+		GIMP3_DIRECTORY=$(CURDIR)/debian/check-home/cfg XDG_CACHE_HOME=$(CURDIR)/debian/check-home/cache \
+		QT_QPA_PLATFORM=offscreen \
+		GTKQT_SCRIPT="wait 20000; shot $(CURDIR)/debian/check-home/check.png; quit" \
+		$(CHECK)/usr/bin/gimp-3.2 --no-splash --no-fonts
+	test -s debian/check-home/check-1.png
+endif
+
+# one package: no headers, pkg-config files or gimptool (the development
+# files would need GTK made Qt's headers to be of use); GIMP itself is
+# started through a wrapper that puts GTK made Qt's typelibs first
+override_dh_auto_install:
+	DESTDIR=$(CURDIR)/$(PKG) meson install -C obj-$(DEB_HOST_GNU_TYPE) --no-rebuild
+	rm -rf $(PKG)/usr/include $(PKG)/usr/lib/$(DEB_HOST_MULTIARCH)/pkgconfig $(PKG)/usr/share/gir-1.0
+	rm -f $(PKG)/usr/lib/$(DEB_HOST_MULTIARCH)/*.so $(PKG)/usr/bin/gimptool* $(PKG)/usr/share/man/man1/gimptool*
+	mkdir -p $(PKG)/usr/lib/$(DEB_HOST_MULTIARCH)/gimp-qtify
+	mv $(PKG)/usr/bin/gimp-3.2 $(PKG)/usr/lib/$(DEB_HOST_MULTIARCH)/gimp-qtify/gimp-3.2
+	sed -e 's|@TYPELIBDIR@|$(GMQ_TYPELIBS)|' -e 's|@LIBDIR@|/usr/lib/$(DEB_HOST_MULTIARCH)|' \
+		debian/gimp.sh > $(PKG)/usr/bin/gimp-3.2
+	chmod 755 $(PKG)/usr/bin/gimp-3.2
+
+# GIMP's modules are not libraries
+override_dh_makeshlibs:
+	dh_makeshlibs -X/usr/lib/$(DEB_HOST_MULTIARCH)/gimp/3.0/modules
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf debian/check-root debian/check-home

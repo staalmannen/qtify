@@ -2,3 +2,4 @@ usr/bin
 usr/include
 usr/lib/*/gtk-made-qt
 usr/lib/*/pkgconfig
+usr/share/gtk-made-qt

@@ -12,7 +12,7 @@ This roadmap outlines a phased strategy for populating the `qtify` repository us
 | **Phase 2** | High-Value Legacy Desktop | **Sylpheed**, **Xournal**, **DDD**, **XmGrace** | GTK 2 / Motif | Eliminates distro GTK 2 & X11 holdouts | Bundled widgets (`Xbae`), Cairo canvas, `GtkSpell` |
 | **Phase 3** | Modern GTK 3/4 Stepping Stones | **Mousepad**, **Transmission**, **Audacious (GTK)** | GTK 3 / GTK 4 | Stresses `GApplication`, `GMenu`, & subclassing | `GtkSourceView`, CSS styling approximations |
 | **Phase 4** | Legacy GIMP ("KIMP 2.10") | **GIMP 2.10** | GTK 2 + GEGL/Babl | Major milestone: full creative suite on Qt 6 | Heavy `GdkPixbuf`, custom docks, tablet/XInput |
-| **Phase 5** | Modern "KIMP 3.0" | **GIMP 3.0** | GTK 3 + GEGL/Babl | Ultimate showcase: modern GIMP unmodified on Qt 6 | GTK 3 CSS engine, modern `GdkMonitor`/Wayland APIs |
+| **Phase 5** | Modern "KIMP 3.0" | **GIMP 3.0** | GTK 3 + GEGL/Babl | Ultimate showcase: modern GIMP unmodified on Qt 6 | Done: GIMP 3.2.8 packaged (`gimp-qtify`) |
 | **Phase 6** | Other Legacy X Toolkits | **xcolmix**, **mancala**, **xwatch**, **xplot**, **kali** (XForms); XView's own clients | XForms / XView (in `motif-on-qt`) | Lets distributions drop `libforms` (and gives XView programs a home again) | XForms done (the genuine library, with `fdesign`); XView done (the genuine library; its clients packaged) |
 
 ---
@@ -59,6 +59,11 @@ Historical KIMP from 1998: https://krita.org/en/posts/2009/the-history-of-kimage
 
 ## Phase 5: Modern "KIMP 3.0" (GIMP 3.0 on GTK 3)
 **Goal:** Build GIMP 3.0 unmodified against Qt 6.
+
+*Done (GIMP 3.2.8, package `gimp-qtify`): built for every distribution here
+and compared with GIMP on real GTK 3 (painting, docks, dialogs, Open and
+Export, Python plug-ins); see gimp/README.md. Ubuntu 26.04 / Debian forky
+or newer.*
 
 ### Additional Requirements Beyond GIMP 2.10
 * **GTK 3 CSS Styling & Layout:** GIMP 3 relies heavily on `GtkCssProvider` for dark-theme toolbars, compact dock spacing, and custom widget states. Expanding `gtk-made-qt`'s CSS parser to map basic padding, border, and background properties to Qt Style Sheets (QSS) or `QProxyStyle` will be essential for usability.

@@ -1,0 +1,18 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: GIMP
+Source: https://www.gimp.org/
+
+Files: *
+Copyright: 1995-2026 Spencer Kimball, Peter Mattis and the GIMP Development Team
+License: GPL-3+
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-3.
+
+Files: libgimp*/*
+Copyright: 1995-2026 Spencer Kimball, Peter Mattis and the GIMP Development Team
+License: LGPL-3+
+ On Debian systems the full text is in /usr/share/common-licenses/LGPL-3.
+
+Files: debian/*
+Copyright: 2026 qtify contributors
+License: CC0-1.0
+ On Debian systems the full text is in /usr/share/common-licenses/CC0-1.0.
