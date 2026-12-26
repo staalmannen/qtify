@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch fox-made-qt.spec
-%global commit d682f6923d65f9e46cfb3c0c024036d2c9f011dc
+%global commit 578ccd8fae20759666c14e3ea2f636504be5ef57
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612261204
+%global snapdate 202612261654
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -81,6 +81,9 @@ rm -rf %{buildroot}%{_datadir}/fox-made-qt/doc
 %{_datadir}/fox-made-qt/
 
 %changelog
+* Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 1.6.57+git202612261654.578ccd8-1
+- Snapshot of fox-made-qt at 578ccd8 (FOX drawn with Qt's palette and style (buttons, fields, check and radio boxes, scroll bars, sliders, tabs, headers, progress bars))
+
 * Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 1.6.57+git202612261204.d682f69-1
 - Snapshot of fox-made-qt at d682f69 (FOX's dialogs, menus and tooltips as Qt's)
 

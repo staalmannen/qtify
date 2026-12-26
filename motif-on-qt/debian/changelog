@@ -1,3 +1,11 @@
+motif-on-qt (0.1+git202612261653.ca91682-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/motif-on-qt at ca91682 (Qt's
+    style for toolkits on its Xlib: buttons, fields, frames, indicators,
+    scroll bars, sliders, tabs, headers, progress bars (mq_style.h)).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 16:53:55 +0000
+
 motif-on-qt (0.1+git202612261202.c70f825-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/motif-on-qt at c70f825 (Qt

@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit c70f8257b7fca563904eeb566e9f3afb6b5e9aff
+%global commit ca91682fd673122fb738c936527b77a05318a850
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612261202
+%global snapdate 202612261653
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -104,6 +104,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
+* Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612261653.ca91682-1
+- Snapshot of motif-on-qt at ca91682 (Qt's style for toolkits on its Xlib: buttons, fields, frames, indicators, scroll bars, sliders, tabs, headers, progress bars (mq_style.h))
+
 * Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612261202.c70f825-1
 - Snapshot of motif-on-qt at c70f825 (Qt dialogs, menus and tooltips for toolkits on its Xlib (mq_dialogs.h, mq_menus.h, mq_tooltips.h))
 

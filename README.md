@@ -12,9 +12,9 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
 | [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 1103f03 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
-| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot c70f825 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
+| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot ca91682 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
-| [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot d682f69 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
+| [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot 578ccd8 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
 | [leafpad](leafpad) (GTK 2) | 0.8.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `leafpad-qtify.spec` | `debian/` |
 | [xmms](xmms) (GTK 1.2) | 1.2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xmms-qtify.spec` | `debian/` |
 | [xpdf3](xpdf3) (Motif) | 3.04+git20260802 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xpdf-qtify.spec` | `debian/` |
@@ -130,6 +130,13 @@ build wrappers.
   icons; Leafpad rebuilt against the new gtk-made-qt runs. xfe's own
   dialogs (its FileDialog and MessageBox classes) stay FOX-drawn; xfw's
   font dialog is Qt's.
+- **Qt's look for FOX** (motif-on-qt ca91682, fox-made-qt 578ccd8): FOX's
+  colours from Qt's palette and its buttons, fields, check and radio
+  boxes, scroll bars, sliders, tabs, headers, group frames and progress
+  bars drawn with Qt's style. Rebuilt with every recipe here (.deb, RPM,
+  abuild, cbuild, the PKGBUILDs' functions); fox-made-qt's 34 tests,
+  which now also check the look both ways, pass in each. xfe keeps its
+  own look: it replaces FOX's widget drawing with its own theme.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23

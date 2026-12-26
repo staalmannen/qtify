@@ -1,3 +1,11 @@
+fox-made-qt (1.6.57+git202612261654.578ccd8-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at 578ccd8 (FOX
+    drawn with Qt's palette and style (buttons, fields, check and radio
+    boxes, scroll bars, sliders, tabs, headers, progress bars)).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 16:54:03 +0000
+
 fox-made-qt (1.6.57+git202612261204.d682f69-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/fox-made-qt at d682f69 (FOX's
