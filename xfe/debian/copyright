@@ -1,0 +1,13 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: xfe
+Source: http://roland65.free.fr/xfe/
+
+Files: *
+Copyright: 2002-2024 Roland Baudin and others
+License: GPL-2+
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-2.
+
+Files: st/*
+Copyright: st engineers (suckless.org)
+License: MIT
+ See the licence terms in st/x.c.

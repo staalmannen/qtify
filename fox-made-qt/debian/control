@@ -1,0 +1,32 @@
+Source: fox-made-qt
+Section: libdevel
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               pkgconf | pkg-config,
+               motif-on-qt-dev,
+               libjpeg-dev,
+               libpng-dev,
+               libtiff-dev,
+               zlib1g-dev,
+               libbz2-dev,
+               fonts-dejavu-core <!nocheck>
+Standards-Version: 4.6.2
+Homepage: https://github.com/staalmannen/fox-made-qt
+Rules-Requires-Root: no
+
+Package: fox-made-qt-dev
+Architecture: any
+Depends: motif-on-qt-dev, libjpeg-dev, libpng-dev, libtiff-dev, zlib1g-dev,
+         libbz2-dev, ${shlibs:Depends}, ${misc:Depends}
+Description: FOX 1.6 toolkit on Qt 6 - development files
+ The genuine FOX 1.6 toolkit, unmodified, built on Motif on Qt's Xlib:
+ FOX programs compile unmodified and run as Qt applications (X11 or
+ Wayland), without libX11.
+ .
+ This package has the headers, the static library (-lFOX-1.6,
+ -lCHART-1.6), fox-config, reswrap, pkg-config files, FOX's demo
+ programs (adie, calculator, PathFinder, shutterbug) and the
+ fox-made-qt-env wrapper: run a FOX program's build under fox-made-qt-env
+ to build it against FOX on Qt.

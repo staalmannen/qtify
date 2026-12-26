@@ -1,0 +1,5 @@
+xfe-qtify (2.2.0-1) unstable; urgency=medium
+
+  * Xfe 2.2.0 built against FOX on Qt (fox-made-qt).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 06:00:00 +0000

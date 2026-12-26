@@ -1,0 +1,6 @@
+fox-made-qt (1.6.57+git202612260622.d20ee12-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at d20ee12 (FOX
+    1.6.57 on motif-on-qt, with Xft).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 06:22:03 +0000

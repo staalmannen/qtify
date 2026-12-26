@@ -1,0 +1,47 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+# qtify: https://github.com/staalmannen/qtify
+pkgname=fox-made-qt
+pkgver=1.6.57_git202612260622
+pkgrel=0
+_commit=d20ee12a5b9d6fefe90531f58b46e7b48c06b32b
+pkgdesc="The FOX 1.6 toolkit on Qt 6, through Motif on Qt's Xlib: build FOX programs without X11"
+url="https://github.com/staalmannen/fox-made-qt"
+arch="all"
+license="LGPL-2.1-or-later"
+depends_dev="motif-on-qt-dev libjpeg-turbo-dev libpng-dev tiff-dev zlib-dev bzip2-dev"
+makedepends="cmake samurai $depends_dev"
+# the checks start FOX programs, which need a font (a clean build root has none)
+checkdepends="font-dejavu"
+# only a static library, its headers and tools: everything is in -dev
+subpackages="$pkgname-dev"
+source="fox-made-qt-$_commit.tar.gz::https://github.com/staalmannen/fox-made-qt/archive/$_commit.tar.gz"
+builddir="$srcdir/fox-made-qt-$_commit"
+
+build() {
+	cmake -B build -G Ninja \
+		-DCMAKE_BUILD_TYPE=None \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DMOTIF_ON_QT_PREFIX=/usr
+	cmake --build build
+}
+
+check() {
+	ctest --test-dir build --output-on-failure
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+	rm -rf "$pkgdir"/usr/share/fox-made-qt/doc
+}
+
+dev() {
+	# first: default_dev would take the .a and .so files out of the directory;
+	# it also gives -dev its dependencies (depends_dev)
+	amove usr/lib/fox-made-qt usr/include/fox-made-qt usr/bin/fox-made-qt-env \
+		usr/share/fox-made-qt
+	default_dev
+}
+
+sha512sums="
+c7980040a233633477bf6ea26bd67fb7190501479946801e7df7fa96c4c5ceb051146bb3c7b3f9eaadcc24d835039914bfec2fdf809b664701028fc7869f4a70  fox-made-qt-d20ee12a5b9d6fefe90531f58b46e7b48c06b32b.tar.gz
+"

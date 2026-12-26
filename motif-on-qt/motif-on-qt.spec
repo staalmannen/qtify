@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit 0b24d220453694044897d1e8526bebf9386abc5b
+%global commit 8cdb3aed358290515b49ce221032ef074e6c534a
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612231426
+%global snapdate 202612260549
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -23,6 +23,8 @@ BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  pkgconfig(libtirpc)
+BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  pkgconfig(freetype2)
 
 %description
 Motif on Qt implements the Xt/Motif C API, and the part of Xlib Motif
@@ -37,6 +39,8 @@ Summary:        Headers, static library and build wrapper for Motif on Qt
 Requires:       cmake(Qt6Widgets)
 Requires:       pkgconfig
 Requires:       pkgconfig(libtirpc)
+Requires:       pkgconfig(fontconfig)
+Requires:       pkgconfig(freetype2)
 
 %description devel
 Headers, the static library, linker scripts and pkg-config files for
@@ -100,6 +104,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
+* Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612260549.8cdb3ae-1
+- Snapshot of motif-on-qt at 8cdb3ae (Xft (fontconfig, FreeType) and XKB, for FOX and xfe)
+
 * Wed Dec 23 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612231426.0b24d22-1
 - Snapshot of motif-on-qt at 0b24d22 (the genuine XView 3.2 (-lxview -lolgx), and its clients in xview-clients-qtify)
 

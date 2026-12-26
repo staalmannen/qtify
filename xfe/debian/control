@@ -1,0 +1,28 @@
+Source: xfe-qtify
+Section: utils
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               fox-made-qt-dev,
+               gettext,
+               libudisks2-dev,
+               libnotify-dev,
+               fonts-dejavu-core <!nocheck>
+Standards-Version: 4.6.2
+Homepage: http://roland65.free.fr/xfe/
+Rules-Requires-Root: no
+
+Package: xfe-qtify
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Provides: xfe
+Conflicts: xfe
+Replaces: xfe
+Description: Xfe file manager, a FOX program built on Qt
+ Xfe (X File Explorer) is a lightweight file manager in the style of
+ Windows Commander or Explorer, with a text editor (xfw), an image viewer
+ (xfi), a package viewer (xfp) and an archive tool (xfa).
+ .
+ Built from the unmodified source against FOX on Qt (fox-made-qt, the
+ genuine FOX 1.6 on Motif on Qt's Xlib): it runs as a Qt application (X11
+ or Wayland) without libFOX or libX11.

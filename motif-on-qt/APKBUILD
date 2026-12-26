@@ -1,14 +1,14 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=motif-on-qt
-pkgver=0.1_git202612231426
+pkgver=0.1_git202612260549
 pkgrel=0
-_commit=0b24d220453694044897d1e8526bebf9386abc5b
+_commit=8cdb3aed358290515b49ce221032ef074e6c534a
 pkgdesc="The Motif, Athena, Xt, Xlib, XForms and XView C APIs on Qt 6: build Motif and Xaw programs without X11"
 url="https://github.com/staalmannen/motif-on-qt"
 arch="all"
 license="LGPL-2.1-or-later AND MIT AND custom"
-depends_dev="qt6-qtbase-dev pkgconf libtirpc-dev"
+depends_dev="qt6-qtbase-dev pkgconf libtirpc-dev fontconfig-dev freetype-dev"
 makedepends="cmake samurai $depends_dev"
 # only a static library (and XForms' fdesign, a build tool): everything is in
 # -dev; fdesign's man page in -doc. XView's programs go in xview-clients-qtify
@@ -66,5 +66,5 @@ dev() {
 }
 
 sha512sums="
-4fd35c1b9552830982c51ea1d32621cd7246f712603638dc4fcd5357ebbfe309a1387a75fc9da6087b5d8c975a57956770dbf84bac4729b0c6d5ca8993fcb603  motif-on-qt-0b24d220453694044897d1e8526bebf9386abc5b.tar.gz
+bde9302f0e3a6bc54f976ff16fd141fc624668a81f37d5fa64867e6dd6d0898c2655fbd28dd298be55c073cc9b9b29da78f77d5693acc0923d1a760ed42e5026  motif-on-qt-8cdb3aed358290515b49ce221032ef074e6c534a.tar.gz
 "

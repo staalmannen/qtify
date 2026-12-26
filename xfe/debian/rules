@@ -1,0 +1,24 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+%:
+	dh $@
+
+# FOX on Qt: fox-config, -lFOX-1.6, -lX11 and -lXft from fox-made-qt and
+# motif-on-qt. xfe redefines FOX functions (foxhacks.cpp), which the static
+# libFOX allows with --allow-multiple-definition (xfe's copies come first
+# and win, as with a shared libFOX). No X extensions: startup notification
+# needs xcb, XRandR the real client library.
+override_dh_auto_configure:
+	eval "$$(fox-made-qt-env)" && \
+	LDFLAGS="$$LDFLAGS -Wl,--allow-multiple-definition" \
+	  ./configure --prefix=/usr --disable-sn --without-xrandr
+
+# xfp and xfa need their installed icons, also with real FOX
+override_dh_auto_test:
+	mkdir -p debian/home/.config
+	for p in xfe xfw xfi; do \
+	  HOME=$(CURDIR)/debian/home QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=1500 ./src/$$p || exit 1; \
+	done
