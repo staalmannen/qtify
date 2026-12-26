@@ -1,7 +1,7 @@
 pkgname = "fltk-made-qt"
-pkgver = "1.3.11_git202612261751"
+pkgver = "1.3.11_git202612261843"
 pkgrel = 0
-_commit = "38410867db4ec8ec929a9500aff3635ff14fdd1b"
+_commit = "b3b5073d66a17d8a192fff5fb6c0588ba12f6862"
 build_style = "cmake"
 configure_args = ["-DMOTIF_ON_QT_PREFIX=/usr"]
 hostmakedepends = ["cmake", "gmake", "ninja", "pkgconf"]
@@ -25,7 +25,7 @@ pkgdesc = "FLTK 1.3 toolkit on Qt 6, through Motif on Qt's Xlib"
 license = "LGPL-2.0-only WITH FLTK-exception"
 url = "https://github.com/staalmannen/fltk-made-qt"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "13ecfbadbcd495aef9e48c1c4989498158f794b77dc49475c7ff6050054c3036"
+sha256 = "95bc368d72de6184d17ca4c30857c33698d453855c5223e18eab3a2226ebdd39"
 # the static archives must not hold LTO bitcode
 options = ["!lto"]
 

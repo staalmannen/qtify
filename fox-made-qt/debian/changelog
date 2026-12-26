@@ -1,3 +1,10 @@
+fox-made-qt (1.6.57+git202612261843.b5810db-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at b5810db (Qt
+    menu bar, tool bar grips, resize corner, separators and tree arrows).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 18:43:20 +0000
+
 fox-made-qt (1.6.57+git202612261654.578ccd8-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/fox-made-qt at 578ccd8 (FOX

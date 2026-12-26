@@ -1,7 +1,7 @@
 pkgname = "fox-made-qt"
-pkgver = "1.6.57_git202612261654"
+pkgver = "1.6.57_git202612261843"
 pkgrel = 0
-_commit = "578ccd8fae20759666c14e3ea2f636504be5ef57"
+_commit = "b5810dbb574d9941674d02abc6558956fd99d12b"
 build_style = "cmake"
 configure_args = ["-DMOTIF_ON_QT_PREFIX=/usr"]
 hostmakedepends = ["cmake", "gmake", "ninja", "pkgconf"]
@@ -29,7 +29,7 @@ pkgdesc = "FOX 1.6 toolkit on Qt 6, through Motif on Qt's Xlib"
 license = "LGPL-2.1-or-later AND custom:fox-addendum"
 url = "https://github.com/staalmannen/fox-made-qt"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "260cccd3a847bd230f2c2057e8ffde042350ce078479e9e9da909a118b9699ec"
+sha256 = "3c6b94ad8bd7fe767569d0b3828b3861b8629e716bfb3d043e4813894afc56df"
 # the static archive must not hold LTO bitcode
 options = ["!lto"]
 
