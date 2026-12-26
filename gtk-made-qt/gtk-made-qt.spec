@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch gtk-made-qt.spec
-%global commit 5763619ce4f40e8d548ecf4ebeac1b4c54d81857
+%global commit 1103f03a8103b093e92336fa40266fae0ff7371a
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612242132
+%global snapdate 202612251935
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -88,6 +88,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %{_datadir}/gtk-made-qt/
 
 %changelog
+* Fri Dec 25 2026 staalmannen <staal1978@gmail.com> - 0.2.0+git202612251935.1103f03-1
+- Snapshot of gtk-made-qt at 1103f03 (GTK 4 list models, CSS states (focus, backdrop, positions), CSS padding/borders/margins, GIMP 2.10 fixes)
+
 * Thu Dec 24 2026 staalmannen <staal1978@gmail.com> - 0.2.0+git202612242132.5763619-1
 - Snapshot of gtk-made-qt at 5763619 (test variables (GTKQT_SCRIPT ...) are not passed on to programs it starts, such as GIMP's plug-ins)
 

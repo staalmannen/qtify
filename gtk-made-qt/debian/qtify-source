@@ -1,3 +1,3 @@
 # Upstream source for tools/build-deb.sh (and the other recipes' pins)
-SOURCE_URL=https://github.com/staalmannen/gtk-made-qt/archive/5763619ce4f40e8d548ecf4ebeac1b4c54d81857.tar.gz
-SOURCE_SHA256=dfc4f773949cf5c65af8e134b139a2e76e6ec6938b63a15b8df5eaada830d19e
+SOURCE_URL=https://github.com/staalmannen/gtk-made-qt/archive/1103f03a8103b093e92336fa40266fae0ff7371a.tar.gz
+SOURCE_SHA256=5402c7b53f8f4f2eaaa8774a34c51e434e0b319a3641636ebb67f7317ae3d1e5

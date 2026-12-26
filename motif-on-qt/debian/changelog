@@ -1,3 +1,11 @@
+motif-on-qt (0.1+git202612261202.c70f825-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/motif-on-qt at c70f825 (Qt
+    dialogs, menus and tooltips for toolkits on its Xlib (mq_dialogs.h,
+    mq_menus.h, mq_tooltips.h)).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 12:02:27 +0000
+
 motif-on-qt (0.1+git202612260549.8cdb3ae-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/motif-on-qt at 8cdb3ae (Xft
