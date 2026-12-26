@@ -1,18 +1,20 @@
 # qtify
 ## (pronounced cute-ify)
-A repository of package management files (for example PKGBUILD for Arch, APKBUILD for Alpine, cports templates for Chimera, ...) for rebuilding legacy GTK and Motif applications with Qt. Other graphical toolkits (FLTK, EFL, Fox, ...) might be supported in the future, but will need their own thin shim translation layers to Qt first.
+A repository of package management files (for example PKGBUILD for Arch, APKBUILD for Alpine, cports templates for Chimera, ...) for rebuilding legacy GTK and Motif applications with Qt. FOX applications are supported too; other graphical toolkits (FLTK, EFL, ...) might follow.
 
 ## Core dependencies
 **GTK applications** are built using [gtk-made-qt](https://github.com/staalmannen/gtk-made-qt), which require GLib and Cairo in addition to the normal Qt dependencies.
 **Motif and Athena (Xaw) applications** are built with [motif-on-qt](https://github.com/staalmannen/motif-on-qt), where all X11 dependencies have been replaced with an API built on top of Qt (the Athena widgets, Xmu and Xpm included). A Motif application should thus be more portable (to Wayland, OSX, Windows, ...) when being rebuilt using Qt.
+**FOX applications** are built with [fox-made-qt](https://github.com/staalmannen/fox-made-qt): the genuine FOX 1.6 toolkit, unmodified, running on motif-on-qt's Xlib, so FOX programs need neither libFOX nor libX11 at run time.
 
 ## Packages and formats
 
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
 | [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 5763619 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
-| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 0b24d22 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
+| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 8cdb3ae (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
+| [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot d20ee12 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
 | [leafpad](leafpad) (GTK 2) | 0.8.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `leafpad-qtify.spec` | `debian/` |
 | [xmms](xmms) (GTK 1.2) | 1.2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xmms-qtify.spec` | `debian/` |
 | [xpdf3](xpdf3) (Motif) | 3.04+git20260802 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xpdf-qtify.spec` | `debian/` |
@@ -30,13 +32,15 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | [xwatch](xwatch) (XForms) | 2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xwatch-qtify.spec` | `debian/` |
 | [xplot](xplot) (XForms) | 1.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xplot-qtify.spec` | `debian/` |
 | [kali](kali) (XForms) | 3.1 | `PKGBUILD` | `APKBUILD` | `chimera/` | `kali-qtify.spec` | `debian/` |
+| [xfe](xfe) (FOX) | 2.2.0 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xfe-qtify.spec` | `debian/` |
 | [grace](grace) (Motif + Xbae) | 5.1.25 | `PKGBUILD` | none (musl, see its README) | none | `grace-qtify.spec` | `debian/` |
 
 Applications are named `<program>-qtify` and provide / conflict with the
 original package. The libraries come in two parts where the distribution
 splits them: the shared library (`libgtk-made-qt.so.0`, only used by programs
 with plugins such as XMMS and Sylpheed) and the development package with headers, the
-static library and the `gtk-made-qt-env` / `motif-on-qt-env` build wrappers.
+static library and the `gtk-made-qt-env` / `motif-on-qt-env` / `fox-made-qt-env`
+build wrappers.
 
 ### What was tested
 
@@ -105,6 +109,18 @@ static library and the `gtk-made-qt-env` / `motif-on-qt-env` build wrappers.
   The builds found GCC 15 rejecting GTK 3 class members declared with
   other types, and test variables reaching GIMP's plug-ins; both fixed in
   gtk-made-qt. See gimp/README.md.
+- **Xfe** (2.2.0 on fox-made-qt, the genuine FOX 1.6.57 on motif-on-qt's
+  Xlib, whose new Xft draws FOX's anti-aliased text with Qt): built with
+  every recipe here (.deb, RPM and the PKGBUILDs' functions on Ubuntu
+  26.04, abuild in Alpine 3.25, cbuild with cports of 2026-12-22),
+  fox-made-qt's 28 tests and xfe's check run in each, installed on Ubuntu,
+  Alpine and Chimera and all five programs (xfe, xfw, xfi, xfp, xfa)
+  started there; compared side by side with the same xfe on real FOX under
+  Xvfb. The builds found a glibc-only macro in motif-on-qt (musl), FOX's
+  `register` rejected by clang's C++17 and a missing Ninja byproduct in
+  fox-made-qt (all fixed); that FOX programs need a font, which clean build
+  roots lack (the recipes pull one in for the checks); and a signed
+  overflow in xfe that Chimera's hardening traps (see xfe/README.md).
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23
@@ -129,7 +145,7 @@ static library and the `gtk-made-qt-env` / `motif-on-qt-env` build wrappers.
 ```sh
 cd xmms && makepkg -si
 ```
-Build `gtk-made-qt` / `motif-on-qt` first (they are `-git` packages that
+Build `gtk-made-qt` / `motif-on-qt` (and `fox-made-qt` for xfe) first (they are `-git` packages that
 follow the default branch). To publish to the AUR (each package is its own
 AUR git repository):
 ```sh

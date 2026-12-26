@@ -1,0 +1,3 @@
+# Upstream source for tools/build-deb.sh
+SOURCE_URL=https://downloads.sourceforge.net/project/xfe/xfe/2.2.0/xfe-2.2.0.tar.xz
+SOURCE_SHA256=24ac8c9a7a25c5ee12f0fb9cb5f78280049bb9327c1c34153263eaca5a0beba6

@@ -1,0 +1,43 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+pkgname=xfe-qtify
+pkgver=2.2.0
+pkgrel=1
+pkgdesc="Xfe, a file manager with text editor, image viewer, package and archive tools: a FOX program built on Qt"
+arch=(x86_64 aarch64)
+url="http://roland65.free.fr/xfe/"
+license=('GPL-2.0-or-later')
+depends=(qt6-base fontconfig freetype2 libpng libjpeg-turbo libtiff zlib bzip2 glib2 udisks2 libnotify)
+makedepends=(fox-made-qt gettext)
+# the checks start FOX programs, which need a font (a clean build root has none)
+checkdepends=(ttf-dejavu)
+provides=(xfe)
+conflicts=(xfe)
+source=("https://downloads.sourceforge.net/project/xfe/xfe/$pkgver/xfe-$pkgver.tar.xz")
+sha256sums=('24ac8c9a7a25c5ee12f0fb9cb5f78280049bb9327c1c34153263eaca5a0beba6')
+
+build() {
+  cd xfe-$pkgver
+  # FOX on Qt: fox-config, -lFOX-1.6, -lX11 and -lXft from fox-made-qt and
+  # motif-on-qt. xfe redefines FOX functions (foxhacks.cpp), which the
+  # static libFOX allows with --allow-multiple-definition (xfe's copies come
+  # first and win, as with a shared libFOX). No X extensions: startup
+  # notification needs xcb, XRandR the real client library.
+  eval "$(fox-made-qt-env)"
+  LDFLAGS="$LDFLAGS -Wl,--allow-multiple-definition" \
+    ./configure --prefix=/usr --disable-sn --without-xrandr
+  make
+}
+
+check() {
+  cd xfe-$pkgver
+  mkdir -p "$srcdir/home/.config"
+  # xfp and xfa need their installed icons, also with real FOX
+  for p in xfe xfw xfi; do
+    HOME="$srcdir/home" QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=1500 ./src/$p
+  done
+}
+
+package() {
+  cd xfe-$pkgver
+  make DESTDIR="$pkgdir" install
+}

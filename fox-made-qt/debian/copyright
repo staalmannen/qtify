@@ -1,0 +1,16 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: fox-made-qt
+Source: https://github.com/staalmannen/fox-made-qt
+
+Files: *
+Copyright: 2026 fox-made-qt contributors
+License: LGPL-2.1+
+ On Debian systems the full text is in /usr/share/common-licenses/LGPL-2.1.
+
+Files: fox/*
+Copyright: 1997-2023 Jeroen van der Zijp and others (FOX 1.6.57)
+License: LGPL-2.1+ with FOX addendum
+ FOX is under the GNU Lesser General Public License 2.1 or later, with
+ the addendum in fox/LICENSE_ADDENDUM (static linking and modified
+ widgets allowed). On Debian systems the LGPL is in
+ /usr/share/common-licenses/LGPL-2.1.

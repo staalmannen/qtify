@@ -1,0 +1,38 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+pkgname=fox-made-qt-git
+pkgver=r1
+pkgrel=1
+pkgdesc="The FOX 1.6 toolkit on Qt 6, through Motif on Qt's Xlib: build FOX programs without X11"
+arch=(x86_64 aarch64)
+url="https://github.com/staalmannen/fox-made-qt"
+license=('LGPL-2.1-or-later WITH custom:FOX-addendum')
+depends=(motif-on-qt libjpeg-turbo libpng libtiff zlib bzip2)
+makedepends=(cmake git)
+# the checks start FOX programs, which need a font (a clean build root has none)
+checkdepends=(ttf-dejavu)
+provides=(fox-made-qt)
+conflicts=(fox-made-qt)
+# a static library: no LTO bitcode in it
+options=(staticlibs !lto)
+source=("git+https://github.com/staalmannen/fox-made-qt.git")
+sha256sums=(SKIP)
+
+pkgver() {
+  cd fox-made-qt
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cmake -B build -S fox-made-qt -DCMAKE_INSTALL_PREFIX=/usr -DMOTIF_ON_QT_PREFIX=/usr
+  cmake --build build
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  rm -rf "$pkgdir"/usr/share/fox-made-qt/doc
+  install -Dm644 fox-made-qt/fox/LICENSE_ADDENDUM -t "$pkgdir"/usr/share/licenses/$pkgname
+}
