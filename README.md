@@ -11,10 +11,10 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
-| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 5763619 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
-| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 8cdb3ae (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
+| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 1103f03 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
+| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot c70f825 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
-| [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot d20ee12 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
+| [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot d682f69 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
 | [leafpad](leafpad) (GTK 2) | 0.8.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `leafpad-qtify.spec` | `debian/` |
 | [xmms](xmms) (GTK 1.2) | 1.2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xmms-qtify.spec` | `debian/` |
 | [xpdf3](xpdf3) (Motif) | 3.04+git20260802 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xpdf-qtify.spec` | `debian/` |
@@ -121,6 +121,15 @@ build wrappers.
   fox-made-qt (all fixed); that FOX programs need a font, which clean build
   roots lack (the recipes pull one in for the checks); and a signed
   overflow in xfe that Chimera's hardening traps (see xfe/README.md).
+- **Qt dialogs, menus and tooltips for FOX** (motif-on-qt c70f825,
+  fox-made-qt d682f69, gtk-made-qt 1103f03): rebuilt with every recipe
+  here (.deb, RPM, abuild, cbuild); fox-made-qt's 32 tests, which answer
+  FOX's file, message, input, colour and font dialogs, menus and tooltips
+  in Qt's, pass in each build that runs them (Alpine, Chimera, Debian,
+  RPM). The installed xfe on Ubuntu opens its menus as Qt menus with its
+  icons; Leafpad rebuilt against the new gtk-made-qt runs. xfe's own
+  dialogs (its FileDialog and MessageBox classes) stay FOX-drawn; xfw's
+  font dialog is Qt's.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23

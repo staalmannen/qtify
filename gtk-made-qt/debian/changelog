@@ -1,3 +1,11 @@
+gtk-made-qt (0.2.0+git202612251935.1103f03-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/gtk-made-qt at 1103f03 (GTK 4
+    list models, CSS states (focus, backdrop, positions), CSS
+    padding/borders/margins, GIMP 2.10 fixes).
+
+ -- staalmannen <staal1978@gmail.com>  Fri, 25 Dec 2026 19:35:43 +0000
+
 gtk-made-qt (0.2.0+git202612242132.5763619-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/gtk-made-qt at 5763619 (test

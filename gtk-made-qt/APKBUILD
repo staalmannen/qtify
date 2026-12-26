@@ -1,9 +1,9 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=gtk-made-qt
-pkgver=0.2.0_git202612242132
+pkgver=0.2.0_git202612251935
 pkgrel=0
-_commit=5763619ce4f40e8d548ecf4ebeac1b4c54d81857
+_commit=1103f03a8103b093e92336fa40266fae0ff7371a
 pkgdesc="The GTK 1.2/2/3/4 C API on Qt 6: build GTK programs that run without GTK"
 url="https://github.com/staalmannen/gtk-made-qt"
 arch="all"
@@ -43,5 +43,5 @@ dev() {
 }
 
 sha512sums="
-c44c8c9f45474adb2583dd43c299f1d5e5edfc14e87d739b64f969382b610709965b5b83c56df7d7efc3dcba7c98ee52b9d95cb1fae84f2724438c719ecb1de7  gtk-made-qt-5763619ce4f40e8d548ecf4ebeac1b4c54d81857.tar.gz
+327e1b2df2cc69eba54b7059806f08b0dc16c043010db64a30584af6a26cc86042ba74b3480e39898a9d6fd55f9e67a7b1b7a4584d67e344877a4c21c7756724  gtk-made-qt-1103f03a8103b093e92336fa40266fae0ff7371a.tar.gz
 "
