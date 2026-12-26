@@ -1,0 +1,5 @@
+dillo-qtify (3.3.0-1) unstable; urgency=medium
+
+  * Dillo 3.3.0 built against FLTK on Qt (fltk-made-qt).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 18:00:00 +0000

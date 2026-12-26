@@ -1,0 +1,47 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+# qtify: https://github.com/staalmannen/qtify
+pkgname=fltk-made-qt
+pkgver=1.3.11_git202612261751
+pkgrel=0
+_commit=38410867db4ec8ec929a9500aff3635ff14fdd1b
+pkgdesc="The FLTK 1.3 toolkit on Qt 6, through Motif on Qt's Xlib: build FLTK programs without X11"
+url="https://github.com/staalmannen/fltk-made-qt"
+arch="all"
+license="LGPL-2.0-only WITH FLTK-exception"
+depends_dev="motif-on-qt-dev libjpeg-turbo-dev libpng-dev zlib-dev"
+makedepends="cmake samurai $depends_dev"
+# the checks start FLTK programs, which need a font (a clean build root has none)
+checkdepends="font-dejavu"
+# only static libraries, their headers and tools: everything is in -dev
+subpackages="$pkgname-dev"
+source="fltk-made-qt-$_commit.tar.gz::https://github.com/staalmannen/fltk-made-qt/archive/$_commit.tar.gz"
+builddir="$srcdir/fltk-made-qt-$_commit"
+
+build() {
+	cmake -B build -G Ninja \
+		-DCMAKE_BUILD_TYPE=None \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DMOTIF_ON_QT_PREFIX=/usr
+	cmake --build build
+}
+
+check() {
+	ctest --test-dir build --output-on-failure
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+	rm -rf "$pkgdir"/usr/share/fltk-made-qt/doc
+}
+
+dev() {
+	# first: default_dev would take the .a files out of the directory;
+	# it also gives -dev its dependencies (depends_dev)
+	amove usr/lib/fltk-made-qt usr/include/fltk-made-qt usr/bin/fltk-made-qt-env \
+		usr/share/fltk-made-qt
+	default_dev
+}
+
+sha512sums="
+55db56a4d655fabd4e9a4eeb1b7d96973f81b8d5292d3669a491218c7bd06f61ec1633eebc453556aee3af745512f9b7958bb42fb611754f69ff87a24a31aa82  fltk-made-qt-38410867db4ec8ec929a9500aff3635ff14fdd1b.tar.gz
+"

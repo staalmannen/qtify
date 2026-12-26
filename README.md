@@ -1,11 +1,12 @@
 # qtify
 ## (pronounced cute-ify)
-A repository of package management files (for example PKGBUILD for Arch, APKBUILD for Alpine, cports templates for Chimera, ...) for rebuilding legacy GTK and Motif applications with Qt. FOX applications are supported too; other graphical toolkits (FLTK, EFL, ...) might follow.
+A repository of package management files (for example PKGBUILD for Arch, APKBUILD for Alpine, cports templates for Chimera, ...) for rebuilding legacy GTK and Motif applications with Qt. FOX and FLTK applications are supported too; other graphical toolkits (EFL, ...) might follow.
 
 ## Core dependencies
 **GTK applications** are built using [gtk-made-qt](https://github.com/staalmannen/gtk-made-qt), which require GLib and Cairo in addition to the normal Qt dependencies.
 **Motif and Athena (Xaw) applications** are built with [motif-on-qt](https://github.com/staalmannen/motif-on-qt), where all X11 dependencies have been replaced with an API built on top of Qt (the Athena widgets, Xmu and Xpm included). A Motif application should thus be more portable (to Wayland, OSX, Windows, ...) when being rebuilt using Qt.
 **FOX applications** are built with [fox-made-qt](https://github.com/staalmannen/fox-made-qt): the genuine FOX 1.6 toolkit, unmodified, running on motif-on-qt's Xlib, so FOX programs need neither libFOX nor libX11 at run time.
+**FLTK applications** are built with [fltk-made-qt](https://github.com/staalmannen/fltk-made-qt): the genuine FLTK 1.3 toolkit, unmodified, running on motif-on-qt's Xlib, with Qt's dialogs, menus, tooltips and widget look, so FLTK programs need neither libfltk nor libX11 at run time.
 
 ## Packages and formats
 
@@ -15,6 +16,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | [motif-on-qt](motif-on-qt) | git master (Arch), snapshot ca91682 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
 | [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot 578ccd8 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
+| [fltk-made-qt](fltk-made-qt) (FLTK 1.3.11) | git master (Arch), snapshot 3841086 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fltk-made-qt.spec` | `debian/` |
 | [leafpad](leafpad) (GTK 2) | 0.8.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `leafpad-qtify.spec` | `debian/` |
 | [xmms](xmms) (GTK 1.2) | 1.2.11 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xmms-qtify.spec` | `debian/` |
 | [xpdf3](xpdf3) (Motif) | 3.04+git20260802 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xpdf-qtify.spec` | `debian/` |
@@ -33,6 +35,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | [xplot](xplot) (XForms) | 1.19 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xplot-qtify.spec` | `debian/` |
 | [kali](kali) (XForms) | 3.1 | `PKGBUILD` | `APKBUILD` | `chimera/` | `kali-qtify.spec` | `debian/` |
 | [xfe](xfe) (FOX) | 2.2.0 | `PKGBUILD` | `APKBUILD` | `chimera/` | `xfe-qtify.spec` | `debian/` |
+| [dillo](dillo) (FLTK) | 3.3.0 | `PKGBUILD` | `APKBUILD` | `chimera/` | `dillo-qtify.spec` | `debian/` |
 | [grace](grace) (Motif + Xbae) | 5.1.25 | `PKGBUILD` | none (musl, see its README) | none | `grace-qtify.spec` | `debian/` |
 
 Applications are named `<program>-qtify` and provide / conflict with the
@@ -137,6 +140,17 @@ build wrappers.
   abuild, cbuild, the PKGBUILDs' functions); fox-made-qt's 34 tests,
   which now also check the look both ways, pass in each. xfe keeps its
   own look: it replaces FOX's widget drawing with its own theme.
+- **fltk-made-qt and Dillo** (fltk-made-qt 3841086, Dillo 3.3.0): built
+  with every recipe here (.deb, RPM, abuild, cbuild, the PKGBUILDs'
+  functions); fltk-made-qt's 75 tests pass in each, and Dillo's check
+  starts it headless. The installed Dillo, which links neither libfltk
+  nor libX11, was run on Ubuntu, Alpine and Chimera on a local page
+  (text, PNG, form controls, a table); on Alpine and Chimera its File
+  menu opened as a Qt menu and "Exit Dillo" from it quit Dillo. Links
+  and Back were followed in the same build run from its install
+  directory. Dillo's site is not reachable from the build machines here,
+  so its tarball came from Debian (`dillo_3.3.0.orig.tar.gz`, which
+  Debian checks against upstream's signature); the checksum is the same.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23
@@ -161,7 +175,7 @@ build wrappers.
 ```sh
 cd xmms && makepkg -si
 ```
-Build `gtk-made-qt` / `motif-on-qt` (and `fox-made-qt` for xfe) first (they are `-git` packages that
+Build `gtk-made-qt` / `motif-on-qt` (and `fox-made-qt` for xfe, `fltk-made-qt` for dillo) first (they are `-git` packages that
 follow the default branch). To publish to the AUR (each package is its own
 AUR git repository):
 ```sh

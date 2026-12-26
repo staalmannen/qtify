@@ -1,0 +1,36 @@
+# Maintainer: staalmannen <staal1978@gmail.com>
+pkgname=dillo-qtify
+pkgver=3.3.0
+pkgrel=1
+pkgdesc="Dillo, a small and fast web browser: an FLTK program built on Qt"
+arch=(x86_64 aarch64)
+url="https://dillo-browser.org/"
+license=('GPL-3.0-or-later')
+depends=(qt6-base libpng libjpeg-turbo zlib openssl libwebp brotli wget)
+makedepends=(fltk-made-qt)
+# the check starts Dillo, which needs a font (a clean build root has none)
+checkdepends=(ttf-dejavu)
+provides=(dillo)
+conflicts=(dillo)
+backup=(etc/dillo/dillorc etc/dillo/domainrc etc/dillo/dpidrc etc/dillo/keysrc etc/dillo/hsts_preload)
+source=("https://dillo-browser.org/release/$pkgver/dillo-$pkgver.tar.gz")
+sha256sums=('db1863261d5efbd27b090e430c88064082b891cea1edf7a14e234cca51754f60')
+
+build() {
+  cd dillo-$pkgver
+  # FLTK on Qt: fltk-config, -lfltk and -lX11 from fltk-made-qt and motif-on-qt
+  eval "$(fltk-made-qt-env)"
+  ./configure --prefix=/usr --sysconfdir=/etc
+  make
+}
+
+check() {
+  cd dillo-$pkgver
+  mkdir -p "$srcdir/home"
+  HOME="$srcdir/home" QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=1500 ./src/dillo
+}
+
+package() {
+  cd dillo-$pkgver
+  make DESTDIR="$pkgdir" install
+}
