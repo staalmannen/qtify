@@ -13,7 +13,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
 | [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 1103f03 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
-| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 49b96b2 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
+| [motif-on-qt](motif-on-qt) | git master (Arch), snapshot de1a5f5 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
 | [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot eb3a563 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
 | [fltk-made-qt](fltk-made-qt) (FLTK 1.3.11) | git master (Arch), snapshot 3318713 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fltk-made-qt.spec` | `debian/` |

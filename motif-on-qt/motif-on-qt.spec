@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit 49b96b295996b79c53bc2be74782f2ae0123fdf7
+%global commit de1a5f52ac2cca7c56ea96350cbd23ca1791aab6
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612300428
+%global snapdate 202612300726
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -104,6 +104,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
+* Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612300726.de1a5f5-1
+- Snapshot of motif-on-qt at de1a5f5 (Qt's style for XForms and XView controls; Athena Paned grips)
+
 * Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612300428.49b96b2-1
 - Snapshot of motif-on-qt at 49b96b2 (Qt title bars, sub-window frames, MDI controls, dock titles and dial notches for toolkits on its Xlib)
 
