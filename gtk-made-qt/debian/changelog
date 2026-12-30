@@ -1,3 +1,11 @@
+gtk-made-qt (0.2.0+git202612301906.39b6ef0-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/gtk-made-qt at 39b6ef0 (GIMP
+    2.10 fixes: text tool, tree columns, dock tabs, tear-off menus, colour
+    scales, file dialog; XMMS disabled check boxes).
+
+ -- staalmannen <staal1978@gmail.com>  Wed, 30 Dec 2026 19:06:58 +0000
+
 gtk-made-qt (0.2.0+git202612251935.1103f03-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/gtk-made-qt at 1103f03 (GTK 4

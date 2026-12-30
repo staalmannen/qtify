@@ -12,7 +12,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
-| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 1103f03 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
+| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 39b6ef0 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
 | [motif-on-qt](motif-on-qt) | git master (Arch), snapshot de1a5f5 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
 | [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot eb3a563 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
@@ -161,6 +161,14 @@ build wrappers.
   Dillo rebuilt against them on Ubuntu, Alpine and Chimera; the
   installed Dillo on Ubuntu shows Qt's fields, buttons and choice box,
   and its link now also follows there.
+- **GIMP 2.10 fixes in gtk-made-qt** (gtk-made-qt 39b6ef0): text tool,
+  tree columns, dock tabs, tear-off menus, colour scales, file dialog.
+  gtk-made-qt built with every recipe here (.deb, RPM, abuild, cbuild, the
+  PKGBUILD's functions); Leafpad, Mousepad, Galculator, Asunder, Sylpheed,
+  Transmission, XMMS, Xournal and KIMP rebuilt against it on Ubuntu and
+  run there against the old and the new library side by side. The only
+  regression, XMMS's disabled check boxes, is fixed; KIMP's spin scale
+  labels and status bar now show in full, as on real GTK.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23
