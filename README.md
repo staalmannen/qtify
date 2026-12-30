@@ -151,6 +151,16 @@ build wrappers.
   directory. Dillo's site is not reachable from the build machines here,
   so its tarball came from Debian (`dillo_3.3.0.orig.tar.gz`, which
   Debian checks against upstream's signature); the checksum is the same.
+- **More of Qt's look for FOX and FLTK** (motif-on-qt 5990c4f, fox-made-qt
+  b5810db, fltk-made-qt b3b5073): menu bars with Qt's open title, Qt's
+  focus frame, tool bar grips, resize corner, separators, tree arrows,
+  dials and menu button arrows. Built with every recipe here (.deb, RPM,
+  abuild, cbuild, the PKGBUILDs' functions, now including motif-on-qt's
+  two split package functions, which earlier checks had skipped);
+  fox-made-qt's 34 and fltk-made-qt's 75 tests pass in each. xfe and
+  Dillo rebuilt against them on Ubuntu, Alpine and Chimera; the
+  installed Dillo on Ubuntu shows Qt's fields, buttons and choice box,
+  and its link now also follows there.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23
