@@ -1,9 +1,9 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=fox-made-qt
-pkgver=1.6.57_git202612261843
+pkgver=1.6.57_git202612300628
 pkgrel=0
-_commit=b5810dbb574d9941674d02abc6558956fd99d12b
+_commit=eb3a56343b3b71d38b470e8d230ebecc5d263c1d
 pkgdesc="The FOX 1.6 toolkit on Qt 6, through Motif on Qt's Xlib: build FOX programs without X11"
 url="https://github.com/staalmannen/fox-made-qt"
 arch="all"
@@ -43,5 +43,5 @@ dev() {
 }
 
 sha512sums="
-b0472ad659f9ffd3a470398e8b9c5c0f53d68cf80ec026f6d17f243cb6ed8ff96e62ee3bf7cfed534a530e004c9577b6a86d5f2a6f213937f2b3b9072e12ef36  fox-made-qt-b5810dbb574d9941674d02abc6558956fd99d12b.tar.gz
+ee8cdcff56216ca50c2cc355b5ad822fe86d47ef88ffa49836f941e36456f6f20faa81758d8593bcbf0febec77b6885669940fa62bfa7eecd060af4ea44097fd  fox-made-qt-eb3a56343b3b71d38b470e8d230ebecc5d263c1d.tar.gz
 "
