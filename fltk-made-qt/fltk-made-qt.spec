@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch fltk-made-qt.spec
-%global commit 33187135ad753b301727b1fc37826bb971508da1
+%global commit 435218df705cf952f1d94c5d29208e6c02a31e07
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612300425
+%global snapdate 202612302024
 # The static archives must not hold LTO objects: programs link them with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -76,6 +76,9 @@ rm -rf %{buildroot}%{_datadir}/fltk-made-qt/doc
 %{_datadir}/fltk-made-qt/
 
 %changelog
+* Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612302024.435218d-1
+- Snapshot of fltk-made-qt at 435218d (Qt's look, menus, tooltips and dialogs only (the toolkit switches went))
+
 * Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612300425.3318713-1
 - Snapshot of fltk-made-qt at 3318713 (Qt spinner arrows, check browser boxes, default button and tree focus)
 

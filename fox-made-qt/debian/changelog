@@ -1,3 +1,10 @@
+fox-made-qt (1.6.57+git202612302027.41cf9d9-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at 41cf9d9 (Qt's
+    look, menus, tooltips and dialogs only (the toolkit switches went)).
+
+ -- staalmannen <staal1978@gmail.com>  Wed, 30 Dec 2026 20:27:16 +0000
+
 fox-made-qt (1.6.57+git202612300628.eb3a563-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/fox-made-qt at eb3a563 (Qt
