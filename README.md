@@ -169,6 +169,13 @@ build wrappers.
   run there against the old and the new library side by side. The only
   regression, XMMS's disabled check boxes, is fixed; KIMP's spin scale
   labels and status bar now show in full, as on real GTK.
+- **Qt only: the toolkits' own fallbacks removed** (motif-on-qt f90df72,
+  fox-made-qt 41cf9d9, fltk-made-qt 435218d): the `MOTIFQT_TOOLKIT_*` and
+  `MOTIFQT_XAW_CLASSIC` switches, and the toolkit drawing, menus, tooltips
+  and dialogs only they reached, are gone (about 3,800 lines). Built with
+  every recipe here; xfe, Dillo and xcolmix rebuilt against them on
+  Ubuntu, Alpine and Chimera, and the installed xfe, Dillo and xcolmix run
+  on Ubuntu as before.
 - XMMS and both libraries also build with GCC 14 and clang 18 (C code of
   2007 meets their new default errors; see the notes in the recipes).
 - NEdit: built with every recipe here (and with clang 18 and GCC 14 in C23
