@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit bd070ef2497393bb157050062a5df043008389f7
+%global commit e77c18b0506ad3660f531419f200bb17f10bf820
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612311253
+%global snapdate 202612311409
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -104,6 +104,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612311409.e77c18b-1
+- Snapshot of motif-on-qt at e77c18b (Athena Text is a Qt plain text edit; Xt geometry fixes for Athena (xmessage))
+
 * Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612311253.bd070ef-1
 - Snapshot of motif-on-qt at bd070ef (XForms inputs (single and multi-line) and XView text items are Qt fields; WM_TAKE_FOCUS for XView; cursor reports)
 

@@ -1,3 +1,3 @@
 # Upstream source for tools/build-deb.sh
-SOURCE_URL=https://github.com/staalmannen/fox-made-qt/archive/0ce8cc96de07328fac4083d1ac6dfb49035c3f7b.tar.gz
-SOURCE_SHA256=33ee12b5af52a704a8d0e9e1c1330de677a548c3fc2e86ea2ed2c5e17ef78e9b
+SOURCE_URL=https://github.com/staalmannen/fox-made-qt/archive/d1c89b6e097c4ae95893ff4df49d338a03cc7775.tar.gz
+SOURCE_SHA256=7b124e8be54e7ab2082c1ef6b12f6e37b034e96b0a923e40b2f31b55974551dc

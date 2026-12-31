@@ -1,3 +1,10 @@
+fox-made-qt (1.6.57+git202612311415.d1c89b6-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at d1c89b6
+    (FXTextField without dynamic_cast).
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 31 Dec 2026 14:15:27 +0000
+
 fox-made-qt (1.6.57+git202612311253.0ce8cc9-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/fox-made-qt at 0ce8cc9

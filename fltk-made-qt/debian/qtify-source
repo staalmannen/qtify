@@ -1,3 +1,3 @@
 # Upstream source for tools/build-deb.sh
-SOURCE_URL=https://github.com/staalmannen/fltk-made-qt/archive/9e4b88dd487f81b88b7ff3f35366c43978d990d5.tar.gz
-SOURCE_SHA256=07dab24b18fdfb9d70c7bc40b81a7ed26f11f8b103ce3df1c983377055ddd42f
+SOURCE_URL=https://github.com/staalmannen/fltk-made-qt/archive/eb0959af537a4832e3aa49db8de08f7bb757a974.tar.gz
+SOURCE_SHA256=e86f31db175afd5e2092992ebcf37938ed8cf1bb4a99495333bb6f4912ddd5ad

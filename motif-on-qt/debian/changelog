@@ -1,3 +1,11 @@
+motif-on-qt (0.1+git202612311409.e77c18b-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/motif-on-qt at e77c18b
+    (Athena Text is a Qt plain text edit; Xt geometry fixes for Athena
+    (xmessage)).
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 31 Dec 2026 14:09:44 +0000
+
 motif-on-qt (0.1+git202612311253.bd070ef-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/motif-on-qt at bd070ef
