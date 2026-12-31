@@ -1,0 +1,29 @@
+Source: fltk-made-qt
+Section: libdevel
+Priority: optional
+Maintainer: staalmannen <staal1978@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               pkgconf | pkg-config,
+               motif-on-qt-dev,
+               libjpeg-dev,
+               libpng-dev,
+               zlib1g-dev,
+               fonts-dejavu-core <!nocheck>
+Standards-Version: 4.6.2
+Homepage: https://github.com/staalmannen/fltk-made-qt
+Rules-Requires-Root: no
+
+Package: fltk-made-qt-dev
+Architecture: any
+Depends: motif-on-qt-dev, libjpeg-dev, libpng-dev, zlib1g-dev,
+         ${shlibs:Depends}, ${misc:Depends}
+Description: FLTK 1.3 toolkit on Qt 6 - development files
+ The genuine FLTK 1.3 toolkit, unmodified, built on Motif on Qt's Xlib:
+ FLTK programs compile unmodified and run as Qt applications (X11 or
+ Wayland), without libX11.
+ .
+ This package has the headers, the static libraries (-lfltk,
+ -lfltk_images, -lfltk_forms), fltk-config, FLTK's interface designer
+ fluid and the fltk-made-qt-env wrapper: run an FLTK program's build
+ under fltk-made-qt-env to build it against FLTK on Qt.

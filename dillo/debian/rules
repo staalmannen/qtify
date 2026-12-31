@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+%:
+	dh $@
+
+# FLTK on Qt: fltk-config, -lfltk and -lX11 from fltk-made-qt and motif-on-qt
+override_dh_auto_configure:
+	eval "$$(fltk-made-qt-env)" && \
+	  ./configure --prefix=/usr --sysconfdir=/etc
+
+override_dh_auto_test:
+	mkdir -p debian/home
+	HOME=$(CURDIR)/debian/home QT_QPA_PLATFORM=offscreen MOTIFQT_AUTOQUIT=1500 ./src/dillo

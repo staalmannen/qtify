@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit c70f8257b7fca563904eeb566e9f3afb6b5e9aff
+%global commit 500ed07f3378df8d8ffb477daf869b5c00c7ce8a
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612261202
+%global snapdate 202612310801
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -104,6 +104,24 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612310801.500ed07-1
+- Snapshot of motif-on-qt at 500ed07 (XForms popups and XView's sliders, scroll bars, menus, pushpins, drop targets and resize corners all Qt; no OPEN LOOK drawing left)
+
+* Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612302029.f90df72-1
+- Snapshot of motif-on-qt at f90df72 (Qt's look, menus, tooltips and dialogs only (the toolkit switches went))
+
+* Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612300726.de1a5f5-1
+- Snapshot of motif-on-qt at de1a5f5 (Qt's style for XForms and XView controls; Athena Paned grips)
+
+* Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612300428.49b96b2-1
+- Snapshot of motif-on-qt at 49b96b2 (Qt title bars, sub-window frames, MDI controls, dock titles and dial notches for toolkits on its Xlib)
+
+* Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612261843.5990c4f-1
+- Snapshot of motif-on-qt at 5990c4f (Qt menu bars, focus frame, tool bar grips, size grip, separators, tree arrows and dials for toolkits on its Xlib)
+
+* Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612261653.ca91682-1
+- Snapshot of motif-on-qt at ca91682 (Qt's style for toolkits on its Xlib: buttons, fields, frames, indicators, scroll bars, sliders, tabs, headers, progress bars (mq_style.h))
+
 * Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612261202.c70f825-1
 - Snapshot of motif-on-qt at c70f825 (Qt dialogs, menus and tooltips for toolkits on its Xlib (mq_dialogs.h, mq_menus.h, mq_tooltips.h))
 

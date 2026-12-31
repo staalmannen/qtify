@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch fox-made-qt.spec
-%global commit d682f6923d65f9e46cfb3c0c024036d2c9f011dc
+%global commit 41cf9d95792507b238e2a53957dba22b12931094
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612261204
+%global snapdate 202612302027
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -81,6 +81,18 @@ rm -rf %{buildroot}%{_datadir}/fox-made-qt/doc
 %{_datadir}/fox-made-qt/
 
 %changelog
+* Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 1.6.57+git202612302027.41cf9d9-1
+- Snapshot of fox-made-qt at 41cf9d9 (Qt's look, menus, tooltips and dialogs only (the toolkit switches went))
+
+* Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 1.6.57+git202612300628.eb3a563-1
+- Snapshot of fox-made-qt at eb3a563 (Qt MDI frames and title bars, dock titles, focus frames, knob, real slider and option menu)
+
+* Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 1.6.57+git202612261843.b5810db-1
+- Snapshot of fox-made-qt at b5810db (Qt menu bar, tool bar grips, resize corner, separators and tree arrows)
+
+* Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 1.6.57+git202612261654.578ccd8-1
+- Snapshot of fox-made-qt at 578ccd8 (FOX drawn with Qt's palette and style (buttons, fields, check and radio boxes, scroll bars, sliders, tabs, headers, progress bars))
+
 * Sat Dec 26 2026 staalmannen <staal1978@gmail.com> - 1.6.57+git202612261204.d682f69-1
 - Snapshot of fox-made-qt at d682f69 (FOX's dialogs, menus and tooltips as Qt's)
 

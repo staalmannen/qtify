@@ -1,3 +1,33 @@
+fox-made-qt (1.6.57+git202612302027.41cf9d9-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at 41cf9d9 (Qt's
+    look, menus, tooltips and dialogs only (the toolkit switches went)).
+
+ -- staalmannen <staal1978@gmail.com>  Wed, 30 Dec 2026 20:27:16 +0000
+
+fox-made-qt (1.6.57+git202612300628.eb3a563-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at eb3a563 (Qt
+    MDI frames and title bars, dock titles, focus frames, knob, real slider
+    and option menu).
+
+ -- staalmannen <staal1978@gmail.com>  Wed, 30 Dec 2026 06:28:22 +0000
+
+fox-made-qt (1.6.57+git202612261843.b5810db-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at b5810db (Qt
+    menu bar, tool bar grips, resize corner, separators and tree arrows).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 18:43:20 +0000
+
+fox-made-qt (1.6.57+git202612261654.578ccd8-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at 578ccd8 (FOX
+    drawn with Qt's palette and style (buttons, fields, check and radio
+    boxes, scroll bars, sliders, tabs, headers, progress bars)).
+
+ -- staalmannen <staal1978@gmail.com>  Sat, 26 Dec 2026 16:54:03 +0000
+
 fox-made-qt (1.6.57+git202612261204.d682f69-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/fox-made-qt at d682f69 (FOX's
