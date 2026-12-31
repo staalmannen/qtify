@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit f90df72fc99840797b1c985f36aa1fd03f50c2dd
+%global commit 500ed07f3378df8d8ffb477daf869b5c00c7ce8a
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612302029
+%global snapdate 202612310801
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -104,6 +104,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612310801.500ed07-1
+- Snapshot of motif-on-qt at 500ed07 (XForms popups and XView's sliders, scroll bars, menus, pushpins, drop targets and resize corners all Qt; no OPEN LOOK drawing left)
+
 * Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612302029.f90df72-1
 - Snapshot of motif-on-qt at f90df72 (Qt's look, menus, tooltips and dialogs only (the toolkit switches went))
 
