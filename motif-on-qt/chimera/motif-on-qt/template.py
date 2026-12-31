@@ -1,7 +1,7 @@
 pkgname = "motif-on-qt"
-pkgver = "0.1_git202612310801"
+pkgver = "0.1_git202612311844"
 pkgrel = 0
-_commit = "500ed07f3378df8d8ffb477daf869b5c00c7ce8a"
+_commit = "58781140aa0054d38f9bef19e267cc96694a9329"
 build_style = "cmake"
 configure_args = ["-DMQ_BUILD_EXAMPLES=OFF", "-DMQ_BUILD_XVIEW_CLIENTS=ON"]
 hostmakedepends = ["cmake", "ninja", "pkgconf"]
@@ -24,7 +24,7 @@ pkgdesc = "Motif, Athena, Xt, Xlib, XForms and XView C APIs on Qt 6"
 license = "LGPL-2.1-or-later AND MIT AND custom:xview"
 url = "https://github.com/staalmannen/motif-on-qt"
 source = f"{url}/archive/{_commit}.tar.gz"
-sha256 = "fd09463c85ddabb007e57ca4c7668247ac13f2c2e0517d6017abb8b8c3e00651"
+sha256 = "d4780ea6d20ae440625762951a8dfd4429cbbf5c47a4541d3070bf0e75c1ba05"
 # the static archive must not hold LTO bitcode; the tests need the examples
 options = ["!lto", "!check"]
 

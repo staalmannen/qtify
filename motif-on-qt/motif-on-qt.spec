@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit 500ed07f3378df8d8ffb477daf869b5c00c7ce8a
+%global commit 58781140aa0054d38f9bef19e267cc96694a9329
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612310801
+%global snapdate 202612311844
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -104,6 +104,18 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612311844.5878114-1
+- Snapshot of motif-on-qt at 5878114 (XView text subwindows and scrolling lists as Qt widgets; a Qt tree view for toolkits' trees)
+
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612311550.e90caf9-1
+- Snapshot of motif-on-qt at e90caf9 (XView notices and file chooser as Qt dialogs; XForms browsers and Athena List as Qt list views; XReparentWindow)
+
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612311409.e77c18b-1
+- Snapshot of motif-on-qt at e77c18b (Athena Text is a Qt plain text edit; Xt geometry fixes for Athena (xmessage))
+
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612311253.bd070ef-1
+- Snapshot of motif-on-qt at bd070ef (XForms inputs (single and multi-line) and XView text items are Qt fields; WM_TAKE_FOCUS for XView; cursor reports)
+
 * Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612310801.500ed07-1
 - Snapshot of motif-on-qt at 500ed07 (XForms popups and XView's sliders, scroll bars, menus, pushpins, drop targets and resize corners all Qt; no OPEN LOOK drawing left)
 

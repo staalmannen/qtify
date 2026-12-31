@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch fltk-made-qt.spec
-%global commit 435218df705cf952f1d94c5d29208e6c02a31e07
+%global commit 1303dcf2abe6cbc37444e12e206c5f9b1dc528a4
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612302024
+%global snapdate 202612311845
 # The static archives must not hold LTO objects: programs link them with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -76,6 +76,18 @@ rm -rf %{buildroot}%{_datadir}/fltk-made-qt/doc
 %{_datadir}/fltk-made-qt/
 
 %changelog
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612311845.1303dcf-1
+- Snapshot of fltk-made-qt at 1303dcf (Fl_Tree as a Qt tree view)
+
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612311530.2669cf1-1
+- Snapshot of fltk-made-qt at 2669cf1 (Fl_Browser as a Qt list view)
+
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612311414.eb0959a-1
+- Snapshot of fltk-made-qt at eb0959a (No dynamic_cast on program widgets (dillo, built with -fno-rtti, crashed))
+
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612311311.9e4b88d-1
+- Snapshot of fltk-made-qt at 9e4b88d (Multi-line inputs and unstyled text editors are Qt plain text edits)
+
 * Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612302024.435218d-1
 - Snapshot of fltk-made-qt at 435218d (Qt's look, menus, tooltips and dialogs only (the toolkit switches went))
 
