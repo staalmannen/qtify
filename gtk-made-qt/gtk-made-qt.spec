@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch gtk-made-qt.spec
-%global commit 39b6ef017e85669ee1888fc0516af0fcc04b3b4d
+%global commit 492bec34ab16c6c841abb906e99bf5b821c83c84
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612301906
+%global snapdate 202612310850
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -88,6 +88,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %{_datadir}/gtk-made-qt/
 
 %changelog
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.2.0+git202612310850.492bec3-1
+- Snapshot of gtk-made-qt at 492bec3 (GIMP 2.10 look: tag entry hint and arrow, colour dialog radio buttons, toggles and scales)
+
 * Wed Dec 30 2026 staalmannen <staal1978@gmail.com> - 0.2.0+git202612301906.39b6ef0-1
 - Snapshot of gtk-made-qt at 39b6ef0 (GIMP 2.10 fixes: text tool, tree columns, dock tabs, tear-off menus, colour scales, file dialog; XMMS disabled check boxes)
 

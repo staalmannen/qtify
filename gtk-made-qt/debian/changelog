@@ -1,3 +1,11 @@
+gtk-made-qt (0.2.0+git202612310850.492bec3-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/gtk-made-qt at 492bec3 (GIMP
+    2.10 look: tag entry hint and arrow, colour dialog radio buttons,
+    toggles and scales).
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 31 Dec 2026 08:50:15 +0000
+
 gtk-made-qt (0.2.0+git202612301906.39b6ef0-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/gtk-made-qt at 39b6ef0 (GIMP

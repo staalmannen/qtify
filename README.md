@@ -12,7 +12,7 @@ A repository of package management files (for example PKGBUILD for Arch, APKBUIL
 
 | Package | Built from | Arch | Alpine | Chimera | Fedora / openSUSE | Debian / Ubuntu |
 | --- | --- | --- | --- | --- | --- | --- |
-| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 39b6ef0 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
+| [gtk-made-qt](gtk-made-qt) | git master (Arch), snapshot 492bec3 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `gtk-made-qt.spec` | `debian/` |
 | [motif-on-qt](motif-on-qt) | git master (Arch), snapshot 500ed07 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `motif-on-qt.spec` | `debian/` |
 | [xview-clients-qtify](motif-on-qt#xview-clients) (XView) | split from motif-on-qt | `PKGBUILD` | `APKBUILD` | `chimera/` (motif-on-qt-xview-clients) | `motif-on-qt.spec` | `debian/` |
 | [fox-made-qt](fox-made-qt) (FOX 1.6.57) | git master (Arch), snapshot 41cf9d9 (others) | `PKGBUILD` | `APKBUILD` | `chimera/` | `fox-made-qt.spec` | `debian/` |
