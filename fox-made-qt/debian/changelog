@@ -1,3 +1,10 @@
+fox-made-qt (1.6.57+git202612311537.db9b629-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/fox-made-qt at db9b629
+    (FXList as a Qt list view).
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 31 Dec 2026 15:37:27 +0000
+
 fox-made-qt (1.6.57+git202612311415.d1c89b6-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/fox-made-qt at d1c89b6

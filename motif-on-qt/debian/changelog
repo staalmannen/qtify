@@ -1,3 +1,11 @@
+motif-on-qt (0.1+git202612311550.e90caf9-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/motif-on-qt at e90caf9 (XView
+    notices and file chooser as Qt dialogs; XForms browsers and Athena List
+    as Qt list views; XReparentWindow).
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 31 Dec 2026 15:50:48 +0000
+
 motif-on-qt (0.1+git202612311409.e77c18b-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/motif-on-qt at e77c18b

@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch fltk-made-qt.spec
-%global commit eb0959af537a4832e3aa49db8de08f7bb757a974
+%global commit 2669cf1993801da11efd32892ae910324250fd6e
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612311414
+%global snapdate 202612311530
 # The static archives must not hold LTO objects: programs link them with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -76,6 +76,9 @@ rm -rf %{buildroot}%{_datadir}/fltk-made-qt/doc
 %{_datadir}/fltk-made-qt/
 
 %changelog
+* Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612311530.2669cf1-1
+- Snapshot of fltk-made-qt at 2669cf1 (Fl_Browser as a Qt list view)
+
 * Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 1.3.11+git202612311414.eb0959a-1
 - Snapshot of fltk-made-qt at eb0959a (No dynamic_cast on program widgets (dillo, built with -fno-rtti, crashed))
 
