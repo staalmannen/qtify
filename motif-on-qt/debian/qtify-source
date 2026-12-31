@@ -1,3 +1,3 @@
 # Upstream source for tools/build-deb.sh
-SOURCE_URL=https://github.com/staalmannen/motif-on-qt/archive/58781140aa0054d38f9bef19e267cc96694a9329.tar.gz
-SOURCE_SHA256=d4780ea6d20ae440625762951a8dfd4429cbbf5c47a4541d3070bf0e75c1ba05
+SOURCE_URL=https://github.com/staalmannen/motif-on-qt/archive/d2e831e2e0e9f53c470d79db597b5e0da26b4daa.tar.gz
+SOURCE_SHA256=9c8ce1a449cc65cbdf969dce6b4de367ddaf38c0b54b61df900856debedb0b0c

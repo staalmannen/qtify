@@ -38,12 +38,14 @@ or Wayland) without libFOX or libX11.
 
 %build
 # FOX on Qt: fox-config, -lFOX-1.6, -lX11 and -lXft from fox-made-qt and
-# motif-on-qt. xfe redefines FOX functions (foxhacks.cpp), which the static
-# libFOX allows with --allow-multiple-definition (xfe's copies come first
-# and win, as with a shared libFOX). No X extensions: startup notification
+# motif-on-qt. xfe redefines FOX functions (foxhacks.cpp,
+# moderncontrols.cpp): $FMQ_QT_FIRST_LDFLAGS allows that and links
+# fox-made-qt's painting first, so Qt's looks win and xfe's other changes
+# still do. No X extensions: startup notification
 # needs xcb, XRandR the real client library.
-export CFLAGS="%{optflags}" CXXFLAGS="%{optflags}" LDFLAGS="%{?build_ldflags} -Wl,--allow-multiple-definition"
+export CFLAGS="%{optflags}" CXXFLAGS="%{optflags}" LDFLAGS="%{?build_ldflags}"
 eval "$(fox-made-qt-env)"
+export LDFLAGS="$LDFLAGS $FMQ_QT_FIRST_LDFLAGS"
 ./configure --prefix=%{_prefix} --disable-sn --without-xrandr
 %make_build
 
