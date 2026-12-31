@@ -1,9 +1,9 @@
 # Maintainer: staalmannen <staal1978@gmail.com>
 # qtify: https://github.com/staalmannen/qtify
 pkgname=fltk-made-qt
-pkgver=1.3.11_git202612302024
+pkgver=1.3.11_git202612311311
 pkgrel=0
-_commit=435218df705cf952f1d94c5d29208e6c02a31e07
+_commit=9e4b88dd487f81b88b7ff3f35366c43978d990d5
 pkgdesc="The FLTK 1.3 toolkit on Qt 6, through Motif on Qt's Xlib: build FLTK programs without X11"
 url="https://github.com/staalmannen/fltk-made-qt"
 arch="all"
@@ -43,5 +43,5 @@ dev() {
 }
 
 sha512sums="
-1fc0243786a6eedfd4f21f95572e97a45c73767f2d58d12ffdf39150b589bec4fc9e04a70c9dcd58a63a27751d0d54f9330cf096f6d4e5b57a246070a93fa2b5  fltk-made-qt-435218df705cf952f1d94c5d29208e6c02a31e07.tar.gz
+2e0ee31af72d8f9afee79ce31a7f67e61e011da541345d426bfa0a9d69ac9192a4db638fb514a1f07ceef31e986e20fddb8343c51474ba121f47385e47046452  fltk-made-qt-9e4b88dd487f81b88b7ff3f35366c43978d990d5.tar.gz
 "
