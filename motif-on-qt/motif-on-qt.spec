@@ -1,8 +1,8 @@
 # RPM spec for Fedora and openSUSE.
 # Build: rpmbuild -ba --undefine=_disable_source_fetch motif-on-qt.spec
-%global commit d2e831e2e0e9f53c470d79db597b5e0da26b4daa
+%global commit 5e6f37e75b22ceb6819a9e87a1ece4d443060eee
 %global shortcommit %(echo %{commit} | cut -c1-7)
-%global snapdate 202612312025
+%global snapdate 202701011138
 # The static archive must not hold LTO objects: programs link it with
 # whatever compiler they use.
 %global _lto_cflags %{nil}
@@ -104,6 +104,9 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %config(noreplace) %{_sysconfdir}/X11/xview/ttyswrc
 
 %changelog
+* Fri Jan 01 2027 staalmannen <staal1978@gmail.com> - 0.1+git202701011138.5e6f37e-1
+- Snapshot of motif-on-qt at 5e6f37e (XView: notices, lists, text items, buttons, choices, sliders, arrows and gauges as Qt widgets, in every view of a split panel; numeric field crash and focus fixes)
+
 * Thu Dec 31 2026 staalmannen <staal1978@gmail.com> - 0.1+git202612312025.d2e831e-1
 - Snapshot of motif-on-qt at d2e831e (Athena and XView menus as Qt menus; XView menu drawing removed)
 
