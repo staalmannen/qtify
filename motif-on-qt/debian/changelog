@@ -1,3 +1,19 @@
+motif-on-qt (0.1+git202701011138.5e6f37e-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/motif-on-qt at 5e6f37e
+    (XView: notices, lists, text items, buttons, choices, sliders, arrows
+    and gauges as Qt widgets, in every view of a split panel; numeric field
+    crash and focus fixes).
+
+ -- staalmannen <staal1978@gmail.com>  Fri, 01 Jan 2027 11:38:05 +0000
+
+motif-on-qt (0.1+git202612312025.d2e831e-1) unstable; urgency=medium
+
+  * Snapshot of https://github.com/staalmannen/motif-on-qt at d2e831e
+    (Athena and XView menus as Qt menus; XView menu drawing removed).
+
+ -- staalmannen <staal1978@gmail.com>  Thu, 31 Dec 2026 20:25:28 +0000
+
 motif-on-qt (0.1+git202612311844.5878114-1) unstable; urgency=medium
 
   * Snapshot of https://github.com/staalmannen/motif-on-qt at 5878114 (XView

@@ -9,10 +9,13 @@ Notes on the recipes:
 - The source is upstream's release from SourceForge (identical to
   Debian's `xfe_2.2.0.orig.tar.xz`).
 - `fox-made-qt-env` sets the paths for fox-config, FOX and motif-on-qt.
-- `-Wl,--allow-multiple-definition`: xfe's `foxhacks.cpp` redefines about
-  a hundred FOX functions, which works against a shared libFOX; with
-  fox-made-qt's static one the linker keeps xfe's copies first, as the
-  shared library would.
+- `$FMQ_QT_FIRST_LDFLAGS` (from `fox-made-qt-env`): xfe's `foxhacks.cpp`
+  and `moderncontrols.cpp` redefine FOX functions, which works against a
+  shared libFOX. The flags allow the multiple definitions and link
+  fox-made-qt's `libFOX-1.6-qtlook.a` first: its painting functions (Qt's
+  menus, controls, tree, text fields) win over xfe's copies, everything
+  else in it is weak, so xfe's behaviour changes (keys, focus, settings)
+  still win.
 - `--disable-sn` (startup notification needs xcb) and `--without-xrandr`
   (the real client library) leave out X extensions.
 - The automounter (udisks2, libnotify) is built as in Debian's xfe; the
